@@ -68,7 +68,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')d.open=false
   <a class="voltar" href="index.html"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg> Back to home</a>
   <div class="doc-cabeca">
     <h1>Privacy Policy — iPhone app</h1>
-    <p class="quando">Last updated: November 13, 2026</p>
+    <p class="quando">Last updated: November 26, 2026</p>
   </div>
   <div class="aviso"><p>This document is available in English and Portuguese. The English version is the reference for people using the app outside Brazil.</p></div>
   <div class="doc-corpo">
@@ -201,7 +201,10 @@ or group discussion, the text of that message is sent to Google Cloud (Vertex AI
 Gemini model) only to produce the translation. The translation is stored with the
 message, so other participants who use the same language can see it, and it
 disappears when the message is deleted. Under Google Cloud's terms, this content
-is not used to train Google's models.</p>
+is not used to train Google's models. Short, common phrases (up to 40
+characters, with no numbers, links, @ or #, such as "hi, how are you?") are also
+kept in a translation cache for up to 30 days, <strong>not linked to you or to the
+conversation</strong>, so the same phrase does not need to be translated again.</p>
 <p><strong>Your permission comes first.</strong> Transcription and translation use Google's AI
 (Gemini), a third-party AI service. Before the first time you use either of
 them, the app shows a notice explaining that the audio or text of the message
@@ -236,7 +239,12 @@ history: who called whom, when, whether it was answered and how long it
 lasted. The technical connection data is deleted as soon as the call ends.</p>
 <p>On some networks a direct connection is not possible, and the audio needs to
 pass through an intermediate server (TURN). That server <strong>only relays</strong> the
-packets: it does not record, does not store and cannot read the content.</p>
+packets: it does not record, does not store and cannot read the content. We use
+<strong>Cloudflare</strong>'s TURN server (and, on older versions of the app or if it fails,
+<strong>Metered</strong>'s). To deliver the packets it receives the devices' IP addresses
+and, in Cloudflare's case, a code derived from your account that does not
+reveal who you are, used only to measure usage and prevent abuse. The password
+for that server is temporary and valid for a single call.</p>
 <h3>2.6 Diagnostics</h3>
 <p>When the app crashes, Firebase Crashlytics logs the error, the device model
 and the system version. It is used solely so we can fix failures.</p>
@@ -323,9 +331,14 @@ run the service on our behalf:</p>
 <td>United States and others</td>
 </tr>
 <tr>
-<td><strong>TURN server</strong></td>
-<td>relay call audio when the direct connection fails</td>
-<td>to be defined — we have not contracted a TURN server yet</td>
+<td><strong>Cloudflare</strong> (Cloudflare, Inc.)</td>
+<td>relay call audio when the direct connection fails (TURN server); receives the IP address and a code that does not identify you</td>
+<td>global network, including the United States</td>
+</tr>
+<tr>
+<td><strong>Metered</strong> (metered.ca)</td>
+<td>backup TURN server, used by older versions of the app or if Cloudflare fails</td>
+<td>global network</td>
 </tr>
 </tbody>
 </table></div>
@@ -381,6 +394,10 @@ Commission. Data always travels encrypted.</p>
 <tr>
 <td>Technical call data</td>
 <td>deleted when the call ends</td>
+</tr>
+<tr>
+<td>Translation cache for short phrases (not linked to you or to the conversation)</td>
+<td>30 days</td>
 </tr>
 <tr>
 <td>Reports</td>

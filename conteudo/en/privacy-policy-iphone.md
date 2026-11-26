@@ -1,6 +1,6 @@
 # Privacy Policy — Nimo Chat
 
-**Last updated:** November 13, 2026
+**Last updated:** November 26, 2026
 
 Nimo Chat is operated by **Leonardo Mondaine**, an individual, established at
 R. Presidente João Goulart, 675, Cascavel, Paraná, Brazil ("we").
@@ -119,7 +119,10 @@ or group discussion, the text of that message is sent to Google Cloud (Vertex AI
 Gemini model) only to produce the translation. The translation is stored with the
 message, so other participants who use the same language can see it, and it
 disappears when the message is deleted. Under Google Cloud's terms, this content
-is not used to train Google's models.
+is not used to train Google's models. Short, common phrases (up to 40
+characters, with no numbers, links, @ or #, such as "hi, how are you?") are also
+kept in a translation cache for up to 30 days, **not linked to you or to the
+conversation**, so the same phrase does not need to be translated again.
 
 **Your permission comes first.** Transcription and translation use Google's AI
 (Gemini), a third-party AI service. Before the first time you use either of
@@ -157,7 +160,12 @@ lasted. The technical connection data is deleted as soon as the call ends.
 
 On some networks a direct connection is not possible, and the audio needs to
 pass through an intermediate server (TURN). That server **only relays** the
-packets: it does not record, does not store and cannot read the content.
+packets: it does not record, does not store and cannot read the content. We use
+**Cloudflare**'s TURN server (and, on older versions of the app or if it fails,
+**Metered**'s). To deliver the packets it receives the devices' IP addresses
+and, in Cloudflare's case, a code derived from your account that does not
+reveal who you are, used only to measure usage and prevent abuse. The password
+for that server is temporary and valid for a single call.
 
 ### 2.6 Diagnostics
 When the app crashes, Firebase Crashlytics logs the error, the device model
@@ -192,7 +200,8 @@ run the service on our behalf:
 | **RevenueCat** | validate subscription receipts, when subscriptions are active | United States |
 | **Google AdMob** (Google LLC) | showing ads to non-premium users | United States and others |
 | **Google Cloud – Vertex AI** (Google LLC) | transcribing an audio message or translating a text message, only when someone taps "Transcribe" or "Translate" | United States and others |
-| **TURN server** | relay call audio when the direct connection fails | to be defined — we have not contracted a TURN server yet |
+| **Cloudflare** (Cloudflare, Inc.) | relay call audio when the direct connection fails (TURN server); receives the IP address and a code that does not identify you | global network, including the United States |
+| **Metered** (metered.ca) | backup TURN server, used by older versions of the app or if Cloudflare fails | global network |
 
 All of them are contractually required to use the data only to provide the
 service to us.
@@ -228,6 +237,7 @@ Commission. Data always travels encrypted.
 | Wall message | 24 hours |
 | Likes and invites | while the account exists |
 | Technical call data | deleted when the call ends |
+| Translation cache for short phrases (not linked to you or to the conversation) | 30 days |
 | Reports | up to 2 years, for repeat offenses and legal defense |
 | Access logs (IP, date and time) | 6 months (Marco Civil da Internet, art. 15); longer only if an authority asks for preservation (section 2.1.2) |
 | Other records required by law | as per the legal period |

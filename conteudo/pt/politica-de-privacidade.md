@@ -1,6 +1,6 @@
 # Política de Privacidade — Nimo Chat
 
-**Última atualização:** 13 de novembro de 2026
+**Última atualização:** 26 de novembro de 2026
 
 O Nimo Chat é operado por **Leonardo Mondaine**, pessoa física, estabelecido
 na R. Presidente João Goulart, 675, Cascavel, Paraná, Brasil ("nós").
@@ -121,7 +121,10 @@ no chat ou numa discussão em grupo, o texto dessa mensagem é enviado ao Google
 (Vertex AI, modelo Gemini) só para gerar a tradução. A tradução fica salva junto da
 mensagem, para que outros participantes que usam o mesmo idioma também a vejam, e
 some quando a mensagem é apagada. Pelos termos do Google Cloud, esse conteúdo não é
-usado para treinar os modelos do Google.
+usado para treinar os modelos do Google. Frases curtas e comuns (até 40
+caracteres, sem números, links, @ ou #, como "oi, tudo bem?") também ficam num
+cache de traduções por até 30 dias, **sem ligação com você nem com a conversa**,
+para que a mesma frase não precise ser traduzida de novo.
 
 **Sua permissão vem primeiro.** A transcrição e a tradução usam a IA do Google
 (Gemini), um serviço de IA de terceiros. Antes da primeira vez que você usa uma
@@ -164,7 +167,12 @@ durou. Os dados técnicos de conexão são apagados assim que a chamada termina.
 
 Em algumas redes a conexão direta não é possível, e o áudio precisa passar
 por um servidor intermediário (TURN). Esse servidor **apenas repassa** os
-pacotes: não grava, não armazena e não consegue ler o conteúdo.
+pacotes: não grava, não armazena e não consegue ler o conteúdo. Usamos o
+servidor TURN da **Cloudflare** (e, em versões antigas do app ou se ele falhar,
+o da **Metered**). Para entregar os pacotes, ele recebe o endereço IP dos
+aparelhos e, no caso da Cloudflare, um código gerado a partir da sua conta que
+não revela quem você é, usado só para medir o uso e evitar abuso. A senha de
+acesso a esse servidor é temporária e vale para uma ligação.
 
 ### 2.6 Diagnóstico
 Quando o aplicativo trava, o Firebase Crashlytics registra o erro, o modelo
@@ -200,7 +208,8 @@ limita a fornecedores que executam o serviço por nós:
 | **RevenueCat** | validar recibos de assinatura, quando as assinaturas estiverem ativas | Estados Unidos |
 | **Google AdMob** (Google LLC) | mostrar anúncio a quem não é premium | Estados Unidos e outros |
 | **Google Cloud – Vertex AI** (Google LLC) | transcrever um áudio ou traduzir uma mensagem de texto, só quando alguém toca em "Transcrever" ou "Traduzir" | Estados Unidos e outros |
-| **Servidor TURN** | repassar áudio de chamadas quando a conexão direta falha | a definir — ainda não contratamos servidor TURN |
+| **Cloudflare** (Cloudflare, Inc.) | repassar o áudio das chamadas quando a conexão direta falha (servidor TURN); recebe o endereço IP e um código que não identifica você | rede global, incluindo Estados Unidos |
+| **Metered** (metered.ca) | servidor TURN de reserva, usado por versões antigas do app ou se a Cloudflare falhar | rede global |
 
 Todos são obrigados contratualmente a usar os dados apenas para nos prestar o
 serviço.
@@ -237,6 +246,7 @@ Comissão Europeia. Os dados trafegam sempre criptografados.
 | Fila de pareamento | minutos |
 | Curtidas e convites | enquanto a conta existir |
 | Dados técnicos da chamada | apagados ao fim da chamada |
+| Cache de traduções de frases curtas (sem ligação com você ou com a conversa) | 30 dias |
 | Denúncias | até 2 anos, para reincidência e defesa |
 | Registros de acesso (IP, data e hora) | 6 meses (Marco Civil da Internet, art. 15); mais tempo só se uma autoridade pedir a preservação (seção 2.1.2) |
 | Outros registros exigidos por lei | conforme o prazo legal |
