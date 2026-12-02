@@ -163,6 +163,10 @@
   "data": "2026-11-17",
   "hash": "fecebe31103d37f49e5db58daf45f5e4dc1ee1c2244b01b89ca014ee0a54fcae"
  },
+ "https://chatnimo.com/pt/blog-como-fazer-novos-amigos.html": {
+  "data": "2026-12-01",
+  "hash": "b22c14cb161e8205c15a56316cd5cbd8e92f2df9e1ca2f9c46971328298a3e82"
+ },
  "https://chatnimo.com/pt/blog-conversar-com-gente-de-outros-paises.html": {
   "data": "2026-11-17",
   "hash": "6d8c3c4932411a9c08aa1e974a62c65c1848fad37f91919c0bcbd5b2308c2ab4"
@@ -176,8 +180,8 @@
   "hash": "a315759a4f08138a211be95e8678a55472c3244d714264f42c2f668d31b51bb2"
  },
  "https://chatnimo.com/pt/blog-dicas-seguranca-chat-anonimo.html": {
-  "data": "2026-11-17",
-  "hash": "0784154f8d22b36162866440e3509d03bbb13570e7dc438a0838fc918878e9ce"
+  "data": "2026-12-01",
+  "hash": "fc804115d39453db35589dfaa5b397fcdb59fdc3b26af800b4bbecec5197f143"
  },
  "https://chatnimo.com/pt/blog-discussoes-em-grupo.html": {
   "data": "2026-11-17",
@@ -188,20 +192,36 @@
   "hash": "167096cb02f58c5367705a6239c441b3f8103c57db146da61c82bb6863004be8"
  },
  "https://chatnimo.com/pt/blog-feed-privado-entre-amigos.html": {
-  "data": "2026-11-17",
-  "hash": "ce4d736a28376df71d5da2bafcacac1f9ac4b55cdc30a052874f2350809d352b"
+  "data": "2026-12-01",
+  "hash": "8c412aa35a4dca928963007570001a4f90d98528cc8a0eaa1a79a56c06f1ea1f"
+ },
+ "https://chatnimo.com/pt/blog-me-sinto-sozinho.html": {
+  "data": "2026-12-01",
+  "hash": "2d68137d0d2022f8436e261ae3d36f3a1a608e3ebf3c2f77bb4ce9c47d95dd5e"
  },
  "https://chatnimo.com/pt/blog-mural-conhecer-gente-nova.html": {
-  "data": "2026-11-17",
-  "hash": "e2e334083ff09c8812254b5e4897de568394efc3742f4e3a62061f83b26ebe96"
+  "data": "2026-12-01",
+  "hash": "feb513c05cbb81843c10678d3097844aec78fa618ad66eb20e22efd170f7c9ff"
+ },
+ "https://chatnimo.com/pt/blog-omegle-fechou.html": {
+  "data": "2026-12-01",
+  "hash": "103f4ceb4dbbe7bb7803b2dd162e9e08ec33362291d8c3e5ee54b65fd274b70a"
  },
  "https://chatnimo.com/pt/blog-perguntas-para-puxar-assunto.html": {
   "data": "2026-11-17",
   "hash": "91e82e15dba79708cc1a549db2f2f7fe64115f8d1ae1a09c621adfa33d000e23"
  },
+ "https://chatnimo.com/pt/blog-praticar-ingles-conversando.html": {
+  "data": "2026-12-01",
+  "hash": "07a3bd343641ce76d30fea9664af8742bc6724ad1ca07065db5b34c3c3933efe"
+ },
+ "https://chatnimo.com/pt/blog-sala-de-bate-papo-gratis.html": {
+  "data": "2026-12-01",
+  "hash": "225cfa1073a43e0f5801181b5a926d33e09d480a58078802702a2afa51efc45f"
+ },
  "https://chatnimo.com/pt/blog.html": {
-  "data": "2026-11-17",
-  "hash": "eabf3dba29b67efc0c727645d4337543f374c9fa075e228cb0c4aba63aabcd0f"
+  "data": "2026-12-01",
+  "hash": "93e8b3741276deb0e7ebc7111d034c9da7b6c5d40b92d0c8ae14c2c763207c79"
  },
  "https://chatnimo.com/pt/excluir-conta.html": {
   "data": "2026-11-17",

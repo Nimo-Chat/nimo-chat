@@ -189,6 +189,66 @@ BLOG_TEXTOS = {
 # As imagens são screenshots reais do app ou ilustrações de IA (assets/blog/), e os arquivos-
 # fonte ficam em conteudo/blog/<idioma>/, junto dos documentos legais.
 BLOG_POSTS = [
+    # --- Dez/2026: 5 matérias só em português, para buscas grandes no
+    # Brasil (Google Trends): "como fazer novos amigos", "sala de bate papo",
+    # "omegle", "me sinto sozinho" e "praticar inglês conversando". Começam
+    # pelo problema de quem buscou e terminam no Nimo. Capas em SVG no estilo
+    # das outras. Sem 'en'/'es': o build aceita post de um idioma só.
+    {
+        'data': date(2026, 12, 1),
+        'pt': {
+            'arquivo': 'blog-como-fazer-novos-amigos.html',
+            'titulo': 'Como fazer novos amigos: 10 ideias que funcionam de verdade',
+            'descricao': 'Mudou de cidade, se afastou da turma ou só quer gente nova por perto? 10 ideias práticas para fazer novos amigos, online e fora da internet.',
+            'fonte': 'blog/pt/como-fazer-novos-amigos.md',
+            'imagem': 'assets/blog/capa-novos-amigos.jpg',
+            'alt': 'Ilustração de uma pessoa no centro de uma rede de amigos ligados por linhas, com balões de conversa ao redor.',
+        },
+    },
+    {
+        'data': date(2026, 12, 1),
+        'pt': {
+            'arquivo': 'blog-sala-de-bate-papo-gratis.html',
+            'titulo': 'Sala de bate-papo grátis: onde ainda dá para conversar com gente nova em 2026',
+            'descricao': 'As salas de bate-papo dos anos 2000 deixaram saudade. O que mudou, onde dá para conversar de graça hoje e como fazer isso com segurança.',
+            'fonte': 'blog/pt/sala-de-bate-papo-gratis.md',
+            'imagem': 'assets/blog/capa-sala-bate-papo.jpg',
+            'alt': 'Ilustração de uma janela de sala de bate-papo com mensagens e a lista de pessoas conectadas.',
+        },
+    },
+    {
+        'data': date(2026, 12, 1),
+        'pt': {
+            'arquivo': 'blog-omegle-fechou.html',
+            'titulo': 'O Omegle fechou: o que aconteceu e onde conversar com estranhos hoje',
+            'descricao': 'O Omegle saiu do ar em novembro de 2023. Entenda por que fechou, o que aprender com isso e como conversar com gente nova com mais segurança.',
+            'fonte': 'blog/pt/omegle-fechou.md',
+            'imagem': 'assets/blog/capa-omegle-fechou.jpg',
+            'alt': 'Ilustração de uma tela apagada com um X e, ao lado, um celular com balões de conversa e um escudo de segurança.',
+        },
+    },
+    {
+        'data': date(2026, 12, 1),
+        'pt': {
+            'arquivo': 'blog-me-sinto-sozinho.html',
+            'titulo': 'Me sinto sozinho: o que fazer quando não tenho com quem conversar',
+            'descricao': 'Sentir solidão é mais comum do que parece. Passos pequenos para voltar a se conectar com pessoas, e onde pedir ajuda quando pesar demais.',
+            'fonte': 'blog/pt/me-sinto-sozinho.md',
+            'imagem': 'assets/blog/capa-me-sinto-sozinho.jpg',
+            'alt': 'Ilustração de uma pessoa sozinha sob a lua, com balões de conversa chegando de longe.',
+        },
+    },
+    {
+        'data': date(2026, 12, 1),
+        'pt': {
+            'arquivo': 'blog-praticar-ingles-conversando.html',
+            'titulo': 'Como praticar inglês conversando com pessoas de outros países (de graça)',
+            'descricao': 'Travou na hora de falar inglês? Como praticar conversando com gente de outros países, sem medo de errar, usando tradução como rede de segurança.',
+            'fonte': 'blog/pt/praticar-ingles-conversando.md',
+            'imagem': 'assets/blog/capa-praticar-ingles.jpg',
+            'alt': 'Ilustração de duas pessoas trocando "Hi!" e "Oi!", com um globo e setas de tradução entre elas.',
+        },
+    },
     # --- Nov/2026: 3 matérias novas (amizade adulta, outros países com
     # tradução/transcrição, discussões em grupo). Ilustrações feitas em SVG,
     # nas cores do site, sem texto além de saudações.
@@ -596,6 +656,8 @@ BLOG_POSTS_ES = {
     },
 }
 for _p in BLOG_POSTS:
+    if 'en' not in _p or _p['en']['arquivo'] not in BLOG_POSTS_ES:
+        continue  # post só em português (dez/2026)
     _p['es'] = dict(BLOG_POSTS_ES[_p['en']['arquivo']],
                     imagem=_p['en']['imagem'])
 
@@ -1258,6 +1320,8 @@ def pagina_blog_index(cod):
 
     cartoes = []
     for post in BLOG_POSTS:
+        if cod not in post:
+            continue
         p = post[cod]
         cartoes.append(f"""
 <article class="post-cartao">
@@ -1347,7 +1411,7 @@ def pagina_blog_post(cod, post):
 {leia_tambem(cod, post)}
 </main>
 """
-    grupo = {c: post[c]['arquivo'] for c in BLOG_IDIOMAS}
+    grupo = {c: post[c]['arquivo'] for c in BLOG_IDIOMAS if c in post}
     descricao = p['descricao'][:158]
     return moldar(cod, p['arquivo'], f"{p['titulo']} — {NOME}", descricao,
                   corpo, grupo, jsonld=jsonld_post(cod, post),
@@ -1474,8 +1538,10 @@ def main():
         destino.write_text(pagina_blog_index(cod), encoding='utf-8')
         contagem += 1
     for post in BLOG_POSTS:
-        grupos.append({c: post[c]['arquivo'] for c in BLOG_IDIOMAS})
+        grupos.append({c: post[c]['arquivo'] for c in BLOG_IDIOMAS if c in post})
         for cod in BLOG_IDIOMAS:
+            if cod not in post:
+                continue
             destino = RAIZ / caminho(cod, post[cod]['arquivo'])
             destino.parent.mkdir(parents=True, exist_ok=True)
             destino.write_text(pagina_blog_post(cod, post), encoding='utf-8')
