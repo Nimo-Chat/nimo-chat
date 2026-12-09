@@ -675,6 +675,18 @@ def caminho(cod, arquivo='index.html'):
 
 
 def url(cod, arquivo='index.html'):
+    # A página inicial de cada idioma é a pasta, não o arquivo (dez/2026):
+    # `chatnimo.com/` e `chatnimo.com/pt/`. O Google já preferia esses
+    # endereços, e o canônico apontando para `index.html` dividia os sinais
+    # entre dois URLs da mesma página.
+    if arquivo == 'index.html':
+        return f'{SITE}/{pasta(cod)}'
+    return f'{SITE}/{caminho(cod, arquivo)}'
+
+
+def url_antigo(cod, arquivo='index.html'):
+    """Como `url` era antes de dez/2026 — só para achar as datas antigas
+    no lastmod.json."""
     return f'{SITE}/{caminho(cod, arquivo)}'
 
 
@@ -684,7 +696,10 @@ def subir(cod):
 
 
 def link(de, para_cod, arquivo='index.html'):
-    """Link relativo de uma página em `de` para uma página em `para_cod`."""
+    """Link relativo de uma página em `de` para uma página em `para_cod`.
+    A inicial vira a pasta (`../pt/`), igual ao canônico."""
+    if arquivo == 'index.html':
+        return f'{subir(de)}{pasta(para_cod)}' or './'
     return f'{subir(de)}{caminho(para_cod, arquivo)}'
 
 
@@ -1197,6 +1212,7 @@ def pagina_inicial(cod):
 
 <hr class="linha">
 
+{do_blog_na_inicial(cod)}
 <section class="secao" id="duvidas">
   <div class="env">
     <div class="centro">
@@ -1225,6 +1241,47 @@ def pagina_inicial(cod):
     grupo = {c2: 'index.html' for c2 in ORDEM}
     return moldar(cod, 'index.html', t['titulo'], t['descricao'], corpo,
                   grupo, jsonld_home(cod, t))
+
+
+def do_blog_na_inicial(cod, quantos=3):
+    """As matérias mais recentes na página inicial (dez/2026). A inicial é
+    a página com mais força no Google; linkar o blog daqui ajuda o Google a
+    achar e valorizar as matérias, que estavam quase todas fora do índice."""
+    if cod not in BLOG_IDIOMAS:
+        return ''
+    titulos = {
+        'en': ('From the blog', 'See all posts'),
+        'pt': ('Do blog', 'Ver todas as matérias'),
+        'es': ('Del blog', 'Ver todos los artículos'),
+    }
+    h, todas = titulos[cod]
+    posts = sorted((o for o in BLOG_POSTS if cod in o),
+                   key=lambda o: o['data'], reverse=True)[:quantos]
+    cartoes = []
+    for o in posts:
+        p = o[cod]
+        cartoes.append(f"""
+      <article class="post-cartao">
+        <a href="{link(cod, cod, p['arquivo'])}">
+          <img src="{subir(cod)}{p['imagem']}" alt="" width="1200" height="630"
+            loading="lazy">
+          <div class="post-cartao-corpo">
+            <h3>{p['titulo']}</h3>
+          </div>
+        </a>
+      </article>""")
+    return f"""<section class="secao" id="blog">
+  <div class="env">
+    <div class="relacionados" style="margin-top:0">
+      <h2>{h}</h2>
+      <div class="relacionados-grade">{''.join(cartoes)}
+      </div>
+      <p class="centro" style="margin-top:20px"><a class="btn btn--fantasma"
+        href="{link(cod, cod, 'blog.html')}">{todas}</a></p>
+    </div>
+  </div>
+</section>
+"""
 
 
 # ===========================================================================
@@ -1462,7 +1519,7 @@ def datas_de_modificacao(grupos, data_inicial):
         for c, a in grupo.items():
             u = url(c, a)
             h = hashlib.sha256((RAIZ / caminho(c, a)).read_bytes()).hexdigest()
-            velho = antes.get(u)
+            velho = antes.get(u) or antes.get(url_antigo(c, a))
             if velho and velho.get('hash') == h:
                 agora[u] = velho
             elif velho:
