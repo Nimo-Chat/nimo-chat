@@ -56,7 +56,7 @@ IDIOMAS['pt'] = {
                  'em segundos, já está falando com uma pessoa que está online '
                  'agora.'),
     'btn_como': 'Ver como funciona',
-    'notas': ['Grátis para usar', 'Premium sem anúncios', '11 idiomas'],
+    'notas': ['Grátis para usar', 'Premium sem anúncios', '14 idiomas'],
     'em_breve': 'Em breve',
     'nota_iphone': 'No iPhone, procure por <b>Nimo Chat: Fazer Amigos</b>.',
 
@@ -72,8 +72,8 @@ IDIOMAS['pt'] = {
     },
 
     'metricas': [
-        ('0', 'dados pedidos no cadastro'),
-        ('11', 'idiomas'),
+        ('0', 'e-mail ou telefone pedidos'),
+        ('14', 'idiomas'),
         ('24 h', 'para revisar uma denúncia'),
         ('18+', 'só para maiores'),
     ],
@@ -259,7 +259,7 @@ IDIOMAS['en'] = {
                  'seconds later, you are talking to someone who is online '
                  'right now.'),
     'btn_como': 'See how it works',
-    'notas': ['Free to use', 'Ad-free with Premium', '11 languages'],
+    'notas': ['Free to use', 'Ad-free with Premium', '14 languages'],
     'em_breve': 'Coming soon',
     'nota_iphone': 'On iPhone, look for <b>Nimo Chat: Fazer Amigos</b>.',
 
@@ -275,8 +275,8 @@ IDIOMAS['en'] = {
     },
 
     'metricas': [
-        ('0', 'details asked at sign-up'),
-        ('11', 'languages'),
+        ('0', 'email or phone number required'),
+        ('14', 'languages'),
         ('24 h', 'to review a report'),
         ('18+', 'adults only'),
     ],

@@ -27,7 +27,7 @@ DADOS = {
                  'saniyeler sonra şu anda çevrimiçi olan biriyle '
                  'konuşuyorsun.'),
     'btn_como': 'Nasıl çalıştığını gör',
-    'notas': ['Ücretsiz', 'Premium’da reklam yok', '11 dil'],
+    'notas': ['Ücretsiz', 'Premium’da reklam yok', '14 dil'],
     'em_breve': 'Çok yakında',
     'nota_iphone': 'iPhone’da <b>Nimo Chat: Fazer Amigos</b> adıyla ara.',
 
@@ -43,8 +43,8 @@ DADOS = {
     },
 
     'metricas': [
-        ('0', 'kayıtta istenen bilgi'),
-        ('11', 'dil'),
+        ('0', 'istenen e-posta veya telefon'),
+        ('14', 'dil'),
         ('24 h', 'bir şikâyeti incelemek için'),
         ('18+', 'sadece yetişkinler'),
     ],

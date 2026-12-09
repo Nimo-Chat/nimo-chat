@@ -26,7 +26,7 @@ DADOS = {
                  'segundos después, ya estás hablando con alguien que está '
                  'en línea ahora mismo.'),
     'btn_como': 'Ver cómo funciona',
-    'notas': ['Gratis', 'Premium sin anuncios', '11 idiomas'],
+    'notas': ['Gratis', 'Premium sin anuncios', '14 idiomas'],
     'em_breve': 'Muy pronto',
     'nota_iphone': 'En iPhone, busca <b>Nimo Chat: Fazer Amigos</b>.',
 
@@ -42,8 +42,8 @@ DADOS = {
     },
 
     'metricas': [
-        ('0', 'datos que pedimos al registrarte'),
-        ('11', 'idiomas'),
+        ('0', 'correo o teléfono que pedimos'),
+        ('14', 'idiomas'),
         ('24 h', 'para revisar una denuncia'),
         ('18+', 'solo para adultos'),
     ],

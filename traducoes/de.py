@@ -26,7 +26,7 @@ DADOS = {
                  'wählst einen Spitznamen und redest Sekunden später mit '
                  'jemandem, der gerade online ist.'),
     'btn_como': 'Ansehen, wie es funktioniert',
-    'notas': ['Kostenlos', 'Premium ohne Werbung', '11 Sprachen'],
+    'notas': ['Kostenlos', 'Premium ohne Werbung', '14 Sprachen'],
     'em_breve': 'Demnächst',
     'nota_iphone': 'Auf dem iPhone heißt die App <b>Nimo Chat: Fazer Amigos</b>.',
 
@@ -42,8 +42,8 @@ DADOS = {
     },
 
     'metricas': [
-        ('0', 'Daten bei der Anmeldung'),
-        ('11', 'Sprachen'),
+        ('0', 'E-Mail oder Telefonnummer nötig'),
+        ('14', 'Sprachen'),
         ('24 h', 'für die Prüfung einer Meldung'),
         ('18+', 'nur für Erwachsene'),
     ],

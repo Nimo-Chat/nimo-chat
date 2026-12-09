@@ -1,11 +1,11 @@
 {
  "https://chatnimo.com/": {
   "data": "2026-12-09",
-  "hash": "efb30baa2f0dbb33b8341658c61dc170a0621934ab09026218d1792563d51497"
+  "hash": "e3f0bcb1c9ff968fb5ce8905f30d7b0c1e52af6bd3f920284e0b8c9e659fd337"
  },
  "https://chatnimo.com/ar/": {
   "data": "2026-12-09",
-  "hash": "c04ee846f1f27de24acc533b07dc50fc3accc4f95237819203e075991a2b2040"
+  "hash": "189028266dbcbaa7a3a55c927477ff941ca9a933eb54e5b0223f922c39da419d"
  },
  "https://chatnimo.com/blog-anonymous-chat-no-signup.html": {
   "data": "2026-12-09",
@@ -65,7 +65,7 @@
  },
  "https://chatnimo.com/de/": {
   "data": "2026-12-09",
-  "hash": "07f0882cbc79d35cd75aca202f8b972d58e7f21da87bd5ecaa14b8efcefdb560"
+  "hash": "f51c70b05535ae4a40ca3cdb24feffaaaf8242351c39e12b532946ec31aa2ea0"
  },
  "https://chatnimo.com/delete-account.html": {
   "data": "2026-12-09",
@@ -73,7 +73,7 @@
  },
  "https://chatnimo.com/es/": {
   "data": "2026-12-09",
-  "hash": "8e1853ed5de539a6c836115b4fe1098c8c5c3503b546d72be6a3fc1c53280c4d"
+  "hash": "304c78c01fb125485cce883a7d295e1d906bee93a8232286d9e4b3e768905c10"
  },
  "https://chatnimo.com/es/blog-alternativas-omegle.html": {
   "data": "2026-12-09",
@@ -129,19 +129,19 @@
  },
  "https://chatnimo.com/he/": {
   "data": "2026-12-09",
-  "hash": "8a6016af6ba8eb49a02b18bf3854355a174d8ed96d9f9a986f4f8065defa409e"
+  "hash": "9abbcb1aa1959334b974e0ab9eb78207965460c7c12c01772e8687dc7c0b7e94"
  },
  "https://chatnimo.com/hi/": {
   "data": "2026-12-09",
-  "hash": "6b238e1f751bcc9fe0d89f7fb903621204f0a10a1538a3bf6d76345aad6a175a"
+  "hash": "01d6ae1a4faf0ffdbf2e91e6df656d18e4a3aad716277283a9c43e3021a6cb4d"
  },
  "https://chatnimo.com/ja/": {
   "data": "2026-12-09",
-  "hash": "2d9f321b70ceb72670bb258da598ff51bbfe62d49f70afed4ebbef25d8e6f2b5"
+  "hash": "6b60740a7512248fcae379e4a7700255ef7bd7db8205e5abc60f2016efc29f9f"
  },
  "https://chatnimo.com/ko/": {
   "data": "2026-12-09",
-  "hash": "25a92a4ad99c7089e29b0ec8ce7ef861ed7c6ae50304e2caf4ae407670153c79"
+  "hash": "e086f70081c624f5bae63c62ca9114eb83b13e98f83aa162b804b91cef795d72"
  },
  "https://chatnimo.com/privacy-iphone.html": {
   "data": "2026-12-09",
@@ -153,7 +153,7 @@
  },
  "https://chatnimo.com/pt/": {
   "data": "2026-12-09",
-  "hash": "fbbab999a7a3fb35000e13dfce2804fe6fa0b207378ba8cb746dca50181d6a3b"
+  "hash": "e0561ff27ced66c9fb47c7e35cf991fc42427e6735d73ef5ce22d39b83f5ae44"
  },
  "https://chatnimo.com/pt/blog-alternativas-omegle.html": {
   "data": "2026-12-09",
@@ -253,7 +253,7 @@
  },
  "https://chatnimo.com/ru/": {
   "data": "2026-12-09",
-  "hash": "63a75f0c94aa6928c72dc5dd04e39cb1728421b724470f04bf10c9106317d488"
+  "hash": "9ab4b225919878f4a7096a4d2bff2639a296982ec1fe7d4fa27c61cb2e3356fa"
  },
  "https://chatnimo.com/terms-iphone.html": {
   "data": "2026-12-09",
@@ -265,6 +265,6 @@
  },
  "https://chatnimo.com/tr/": {
   "data": "2026-12-09",
-  "hash": "f5eab2e7351ba564c62e281fb7fb6db1d7991d3a414fc5f834659e9429ab7754"
+  "hash": "312bf0db9fddbe5306837dbce4f4a2cf658b17f64505e657a74ed246d2a713a1"
  }
 }
