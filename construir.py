@@ -56,6 +56,33 @@ EMAIL_ABUSO = 'abuso@chatnimo.com'
 LINK_PLAY = 'https://play.google.com/store/apps/details?id=com.leonardomondaine.nimo'
 LINK_APPLE = 'https://apps.apple.com/app/id6805645891'
 
+# Botões do site para a Play levam a origem (dez/2026): no Play Console, em
+# Aquisição de usuários, as instalações vindas daqui aparecem como
+# utm_source=chatnimo.com. O link "limpo" continua no JSON-LD.
+LINK_PLAY_SITE = (LINK_PLAY + '&referrer=utm_source%3Dchatnimo.com'
+                  '%26utm_medium%3Dsite') if LINK_PLAY else ''
+
+
+def _id_apple():
+    m = re.search(r'id(\d+)', LINK_APPLE or '')
+    return m.group(1) if m else ''
+
+
+# Celular: o "Baixar" do topo vai direto para a loja do aparelho (Play no
+# Android, App Store no iPhone/iPad), em vez de rolar até o fim da página.
+# No computador continua indo para a seção #baixar. (dez/2026)
+SCRIPT_BAIXAR = (
+    '<script>(function(){var u=navigator.userAgent||"";'
+    'var ios=/iPhone|iPad|iPod/i.test(u)||(navigator.platform==="MacIntel"'
+    '&&navigator.maxTouchPoints>1);'
+    'var alvo=/Android/i.test(u)?' + repr(LINK_PLAY_SITE).replace("'", '"') +
+    ':(ios?' + repr(LINK_APPLE).replace("'", '"') + ':"");'
+    'if(!alvo)return;'
+    'var a=document.querySelectorAll(\'a[href$="#baixar"]\');'
+    'for(var i=0;i<a.length;i++){a[i].href=alvo;a[i].rel="noopener";}'
+    '})();</script>'
+)
+
 IDIOMA_RAIZ = 'en'
 
 # Nome do arquivo de cada documento legal, por idioma. Nomes diferentes por
@@ -812,7 +839,7 @@ def selo_loja(logo, linha1, linha2, href, breve, rotulo):
 def lojas(t, cod):
     return (
         '<div class="lojas">'
-        + selo_loja(LOGO_PLAY, 'GET IT ON', 'Google Play', LINK_PLAY,
+        + selo_loja(LOGO_PLAY, 'GET IT ON', 'Google Play', LINK_PLAY_SITE,
                     t['em_breve'], f'{NOME} — Google Play')
         + selo_loja(LOGO_APPLE, 'Download on the', 'App Store', LINK_APPLE,
                     t['em_breve'], f'{NOME} — App Store')
@@ -941,6 +968,7 @@ def _moldar(cod, arquivo, titulo, descricao, corpo, grupo, jsonld='',
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="{base}assets/estilo.css">
+{f'<meta name="apple-itunes-app" content="app-id={_id_apple()}">' if _id_apple() else ''}
 {jsonld}
 </head>
 <body>
@@ -1010,6 +1038,7 @@ def _moldar(cod, arquivo, titulo, descricao, corpo, grupo, jsonld='',
     </div>
   </div>
 </footer>
+{SCRIPT_BAIXAR}
 </body>
 </html>
 """

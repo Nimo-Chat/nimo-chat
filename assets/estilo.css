@@ -369,7 +369,7 @@ a.loja-oficial:hover {
 .idiomas a:hover { color: var(--menta); }
 
 /* ----------------------------------------------------------------- hero -- */
-.hero { padding: 92px 0 40px; }
+.hero { padding: 92px 24px 40px; }  /* 24px: o respiro lateral do .env (dez/2026) */
 .hero-grade {
   display: grid; grid-template-columns: 1.06fr .94fr;
   gap: 56px; align-items: center;
@@ -388,7 +388,7 @@ a.loja-oficial:hover {
 .hero-notas svg { width: 15px; height: 15px; color: var(--menta); flex: none; }
 
 @media (max-width: 900px) {
-  .hero { padding: 56px 0 24px; }
+  .hero { padding: 56px 24px 24px; }
   .hero-grade { grid-template-columns: 1fr; gap: 52px; }
 }
 
@@ -853,3 +853,6 @@ a.loja-oficial:hover {
   .doc-corpo, .doc-cabeca h1 { color: #111; }
   a { color: #0A6E4E; }
 }
+
+/* Título grande sem palavra sozinha na última linha (dez/2026). */
+.h-mega { text-wrap: balance; }
