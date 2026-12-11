@@ -1,7 +1,7 @@
 {
  "https://chatnimo.com/": {
   "data": "2026-12-11",
-  "hash": "64dd12eb4f17e76091b4b90e94700b1e7e8035349bb56047d385ae31366ac46c"
+  "hash": "adb3957c08077705664ef9b6ed689f1f8c5ef563189a8b2c93ddc3ee80ea5bc1"
  },
  "https://chatnimo.com/ar/": {
   "data": "2026-12-11",
@@ -36,20 +36,24 @@
   "hash": "32ad881666a814b52330261475aaafe82a46e628382d0d51bf9d2aaa6930cf1e"
  },
  "https://chatnimo.com/blog-private-feed-for-friends.html": {
-  "data": "2026-12-09",
-  "hash": "9658faafe7f5f3764ca504cd2155aae7821027453dd27c26940c0728dda3397b"
+  "data": "2026-12-11",
+  "hash": "3040191ecd3e82e06a31f2f9d3d7818359571184fc72ebd7599123e7e96bc833"
  },
  "https://chatnimo.com/blog-safety-tips-anonymous-chat.html": {
-  "data": "2026-12-09",
-  "hash": "8a8d3d37a5de244249ab089cb9a55a86a5f0e0f546cfb8415cb05681a872b272"
+  "data": "2026-12-11",
+  "hash": "6643b509085c5a161d5390fb25c3677f878eb11be7b217b2f16dfaeca2feac0f"
  },
  "https://chatnimo.com/blog-talk-to-people-from-other-countries.html": {
   "data": "2026-12-09",
   "hash": "c7bf2a27d367e20555efbeabfb37cc96789c0bd43346627a0e5bbaca358c6755"
  },
  "https://chatnimo.com/blog-the-board-meet-new-people.html": {
-  "data": "2026-12-09",
-  "hash": "f21af1cdb26acbaa16a2958c4ac527664a2bc1977a8a486e3bf6a673389a4a75"
+  "data": "2026-12-11",
+  "hash": "15228d968b10fdf16ae09074cf1e5062d5a94ea1965f9ca290cf2825d7e556ae"
+ },
+ "https://chatnimo.com/blog-why-choose-nimo.html": {
+  "data": "2026-12-11",
+  "hash": "4911e26a5a1d14e4f409fbc3021ef49ba9e5e2db746ae093fddc0504651fb012"
  },
  "https://chatnimo.com/blog-why-its-easier-to-open-up-to-a-stranger.html": {
   "data": "2026-12-09",
@@ -57,7 +61,7 @@
  },
  "https://chatnimo.com/blog.html": {
   "data": "2026-12-11",
-  "hash": "75cbd53e92e93efe1d73e618c1b5814cbb9ae1e1abe2fedd87eebf507054199f"
+  "hash": "c0ccfc1e7666cdec879da8ff90ce475bfe308c71a64cb53c3d76f16fd23a78fd"
  },
  "https://chatnimo.com/child-safety.html": {
   "data": "2026-12-11",
@@ -73,7 +77,7 @@
  },
  "https://chatnimo.com/es/": {
   "data": "2026-12-11",
-  "hash": "68a56e985ac4ca76a2899e589a85be3d38170ef8ce370347db259dc4f1e89245"
+  "hash": "6f20e751b824f0188b15bf14e751eaeeda787858ac1b4e17d1d08bb69fb11d27"
  },
  "https://chatnimo.com/es/blog-alternativas-omegle.html": {
   "data": "2026-12-09",
@@ -84,8 +88,8 @@
   "hash": "64ae13f68fb2114060a399daec672ae615db6b6cb9eba231fabe109a133e07ee"
  },
  "https://chatnimo.com/es/blog-consejos-seguridad-chat-anonimo.html": {
-  "data": "2026-12-09",
-  "hash": "24ce4c05b2f53cb651b957eded7196e2626c61f7f82515b71eadb90cb40c3f08"
+  "data": "2026-12-11",
+  "hash": "a213aa92f26fc505d111e9dcd0337e52101052063facf3cd42a46435809f6cbf"
  },
  "https://chatnimo.com/es/blog-de-desconocido-a-amigo.html": {
   "data": "2026-12-09",
@@ -100,8 +104,8 @@
   "hash": "bb4899705195e87e0926660295f2fa447effc8063712ad01d7a714416f2c7389"
  },
  "https://chatnimo.com/es/blog-feed-privado-entre-amigos.html": {
-  "data": "2026-12-09",
-  "hash": "8661e909110d9fa4b38322150da75d2fdffa1fa57b3d1e874ddf92611ca044fb"
+  "data": "2026-12-11",
+  "hash": "c9a84a66740b040ff7d0aa5ee122398080546fb25335d0e6c7bc53565a072af3"
  },
  "https://chatnimo.com/es/blog-hablar-con-gente-de-otros-paises.html": {
   "data": "2026-12-09",
@@ -116,8 +120,12 @@
   "hash": "a7f6f626d095aef96ab32fef5908b8482bfb3b97373518743773cb0d6d8974bf"
  },
  "https://chatnimo.com/es/blog-muro-conocer-gente-nueva.html": {
-  "data": "2026-12-09",
-  "hash": "feb8bc558ae2768b33dae0854e285288b00487f6f6f7f0048b78d407508298c3"
+  "data": "2026-12-11",
+  "hash": "c4f235461e63ad2c4bb69702bbf6daee87ae4882907f23cf14e343ebd62cfc79"
+ },
+ "https://chatnimo.com/es/blog-por-que-elegir-nimo.html": {
+  "data": "2026-12-11",
+  "hash": "008b27c062b8a899bf3191820707f09f454351477d376a92e3bcaa9041679593"
  },
  "https://chatnimo.com/es/blog-preguntas-para-iniciar-conversacion.html": {
   "data": "2026-12-09",
@@ -125,7 +133,7 @@
  },
  "https://chatnimo.com/es/blog.html": {
   "data": "2026-12-11",
-  "hash": "2e613b9e84aa0083558afbf478dd1bd1cb3ce1bf3e5d84ea6dc2451ee763d74c"
+  "hash": "36b6d6de03f02458ec4bfe8baffabc727fc44cc05de92dce8e4402a50ddbf05d"
  },
  "https://chatnimo.com/he/": {
   "data": "2026-12-11",
@@ -153,7 +161,7 @@
  },
  "https://chatnimo.com/pt/": {
   "data": "2026-12-11",
-  "hash": "c6edd672c93a6ababcbbf534fd50730f190ee1eceacda66266251ed6af513771"
+  "hash": "5d9356023892ad128e3594f89f8e9daed7b0054fc0a9d38514ddc14a556d6ed6"
  },
  "https://chatnimo.com/pt/blog-alternativas-omegle.html": {
   "data": "2026-12-09",
@@ -184,8 +192,8 @@
   "hash": "d1ec4f95ef99db018a0dcfa1ab262d0717b97a0943c4310eea57006a41efe8a2"
  },
  "https://chatnimo.com/pt/blog-dicas-seguranca-chat-anonimo.html": {
-  "data": "2026-12-09",
-  "hash": "5e6c18e46bccd92ba3856209e2d59d09a70888321badc89ea4fb6db6b159c807"
+  "data": "2026-12-11",
+  "hash": "3fc716f48c198bcd27265bb137afaf723a8d755cdaa3c4fd1e4129a8c94c69db"
  },
  "https://chatnimo.com/pt/blog-discussoes-em-grupo.html": {
   "data": "2026-12-09",
@@ -196,16 +204,16 @@
   "hash": "70eb5a66530329b8255c063ee4fa7d08409dd30b005c1c6a0d79ef7af19526af"
  },
  "https://chatnimo.com/pt/blog-feed-privado-entre-amigos.html": {
-  "data": "2026-12-09",
-  "hash": "9dfa633eda390d68474dc3c4dc4e0cac7370ae770e77937268d20febada292a9"
+  "data": "2026-12-11",
+  "hash": "9a92cf5b566da7ce16b962c0b4c5033bf179c3a443791db859b5d5dc3b129556"
  },
  "https://chatnimo.com/pt/blog-me-sinto-sozinho.html": {
   "data": "2026-12-09",
   "hash": "2d6bc8f338aeacacf1519f62f92b8069d7f5133df5d7a72a7b9c8630502eb482"
  },
  "https://chatnimo.com/pt/blog-mural-conhecer-gente-nova.html": {
-  "data": "2026-12-09",
-  "hash": "26b9b8a475a46dd9775cd8d54121a4285b439ec0bf4e6429fa50b8965b27a722"
+  "data": "2026-12-11",
+  "hash": "1ca397ed66a6bfc825c09f7eddcc5e737cc480f5694748e0ad7844d349b96730"
  },
  "https://chatnimo.com/pt/blog-omegle-fechou.html": {
   "data": "2026-12-09",
@@ -214,6 +222,10 @@
  "https://chatnimo.com/pt/blog-perguntas-para-puxar-assunto.html": {
   "data": "2026-12-09",
   "hash": "cfcf6d6dc8a955f791ffd549a6a1fb79716edfe0742557536ca82d2243aee818"
+ },
+ "https://chatnimo.com/pt/blog-por-que-escolher-o-nimo.html": {
+  "data": "2026-12-11",
+  "hash": "4eee1e45ec24089937b912d4868454683ee57ecf6d0f930c289de18392a897e6"
  },
  "https://chatnimo.com/pt/blog-praticar-ingles-conversando.html": {
   "data": "2026-12-09",
@@ -225,7 +237,7 @@
  },
  "https://chatnimo.com/pt/blog.html": {
   "data": "2026-12-11",
-  "hash": "5b52efcf6977071031bb5c21af564f526dabb72546f0c07fdbb88b99bdd76f78"
+  "hash": "dacd43634a6cd08f5fc3b168247a545beca81fa330cc43bd79bec61abb26cc00"
  },
  "https://chatnimo.com/pt/excluir-conta.html": {
   "data": "2026-12-11",

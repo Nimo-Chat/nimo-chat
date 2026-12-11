@@ -216,6 +216,35 @@ BLOG_TEXTOS = {
 # As imagens são screenshots reais do app ou ilustrações de IA (assets/blog/), e os arquivos-
 # fonte ficam em conteudo/blog/<idioma>/, junto dos documentos legais.
 BLOG_POSTS = [
+    # --- 11/dez/2026: "por que escolher o Nimo" (pt/en/es), resposta direta
+    # primeiro para buscas e respostas de IA (GEO).
+    {
+        'data': date(2026, 12, 11),
+        'en': {
+            'arquivo': 'blog-why-choose-nimo.html',
+            'titulo': 'Why Choose Nimo: A Place to Talk Without Being Judged',
+            'descricao': ('What people use Nimo for, from venting after a rough '
+                           'day to a secret crush, and why to choose it: no email '
+                           'or phone, 14 languages, translation, safety tools '
+                           'and free to use.'),
+            'fonte': 'blog/en/why-choose-nimo.md',
+            'imagem': 'assets/blog/capa-por-que-nimo.jpg',
+            'alt': ('The Nimo mascot giving a thumbs up next to three chat '
+                    'bubbles on a dark green background.'),
+        },
+        'pt': {
+            'arquivo': 'blog-por-que-escolher-o-nimo.html',
+            'titulo': 'Por que escolher o Nimo: um lugar para conversar sem ser julgado',
+            'descricao': ('Para que as pessoas usam o Nimo, do desabafo depois de '
+                           'um dia difícil ao crush secreto, e por que escolher o '
+                           'app: sem e-mail nem telefone, 14 idiomas, tradução, '
+                           'segurança e grátis.'),
+            'fonte': 'blog/pt/por-que-escolher-o-nimo.md',
+            'imagem': 'assets/blog/capa-por-que-nimo.jpg',
+            'alt': ('O mascote do Nimo fazendo joinha ao lado de três balões '
+                    'de conversa, num fundo verde escuro.'),
+        },
+    },
     # --- Dez/2026: 5 matérias só em português, para buscas grandes no
     # Brasil (Google Trends): "como fazer novos amigos", "sala de bate papo",
     # "omegle", "me sinto sozinho" e "praticar inglês conversando". Começam
@@ -597,6 +626,16 @@ BLOG_POSTS = [
 # Versão em espanhol de cada post (nov/2026). Fica separada para não
 # mexer na lista acima; a imagem é a mesma do inglês.
 BLOG_POSTS_ES = {
+    'blog-why-choose-nimo.html': {
+        'arquivo': 'blog-por-que-elegir-nimo.html',
+        'titulo': 'Por qué elegir Nimo: un lugar para hablar sin que te juzguen',
+        'descricao': ('Para qué usa la gente Nimo, del desahogo tras un día difícil '
+                       'al crush secreto, y por qué elegirlo: sin correo ni teléfono, '
+                       '14 idiomas, traducción, seguridad y gratis.'),
+        'fonte': 'blog/es/por-que-elegir-nimo.md',
+        'alt': ('La mascota de Nimo con el pulgar arriba junto a tres globos '
+                'de conversación, sobre un fondo verde oscuro.'),
+    },
     'blog-group-discussions.html': {
         'arquivo': 'blog-discusiones-en-grupo.html',
         'titulo': 'Chat en grupo con desconocidos: cómo funcionan las Discusiones de Nimo',
