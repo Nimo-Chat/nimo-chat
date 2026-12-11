@@ -393,7 +393,26 @@ a.loja-oficial:hover {
 }
 
 /* --------------------------------------------------------------- celular -- */
-.palco { display: flex; justify-content: center; perspective: 1400px; }
+.palco { display: flex; justify-content: center; perspective: 1400px; position: relative; }
+
+/* Mascote do Nimo ao lado do celular (dez/2026). Decorativo (alt vazio), não
+   pega o toque e fica atrás do celular para não cobrir a conversa. */
+.mascote {
+  position: absolute; z-index: 0; pointer-events: none;
+  width: 220px; height: auto;
+  left: calc(50% - 148px - 170px); bottom: -18px;
+  filter: drop-shadow(0 18px 30px rgba(0, 0, 0, .55));
+}
+.palco .celular { position: relative; z-index: 1; }
+/* No celular não há espaço ao lado: ele fica na frente, no canto de baixo
+   do celular, menor. */
+@media (max-width: 900px) {
+  .mascote { z-index: 2; width: 128px; left: calc(50% - 148px - 46px); bottom: -34px; }
+}
+[dir="rtl"] .mascote { left: auto; right: calc(50% - 148px - 170px); }
+@media (max-width: 900px) {
+  [dir="rtl"] .mascote { right: calc(50% - 148px - 46px); }
+}
 .celular {
   width: 296px; flex: none; border-radius: 42px; padding: 11px;
   background: linear-gradient(160deg, #253430, #0D1412 62%);

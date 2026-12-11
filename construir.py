@@ -957,7 +957,7 @@ def _moldar(cod, arquivo, titulo, descricao, corpo, grupo, jsonld='',
 <meta property="og:title" content="{titulo}">
 <meta property="og:description" content="{descricao}">
 <meta property="og:url" content="{url(cod, arquivo)}">
-<meta property="og:image" content="{imagem_og or f'{SITE}/assets/capa.png'}">
+<meta property="og:image" content="{imagem_og or f'{SITE}/assets/og-nimo.jpg'}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="{t['og_locale']}">
@@ -1156,6 +1156,8 @@ def pagina_inicial(cod):
     </div>
 
     <div class="palco">
+      <img class="mascote" src="{subir(cod)}assets/mascote-joinha.webp"
+        width="220" height="225" alt="" decoding="async">
       <div class="celular">
         <div class="celular-tela">
           <div class="entalhe"></div>
