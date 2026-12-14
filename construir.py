@@ -35,6 +35,14 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from textos import IDIOMAS, ORDEM, COM_LEGAL, conferir   # noqa: E402
 
 RAIZ = pathlib.Path(__file__).parent
+
+# Versão do CSS no endereço (dez/2026). Sem isto, o navegador de quem já
+# visitou o site continuava com o estilo antigo guardado em cache depois de
+# um push — o HTML novo chegava, mas sem o CSS que combina com ele (foi o que
+# aconteceu com os botões do X e do TikTok no rodapé). O número muda sozinho
+# toda vez que o estilo muda.
+import hashlib  # noqa: E402
+VERSAO_CSS = hashlib.md5((RAIZ / 'assets' / 'estilo.css').read_bytes()).hexdigest()[:8]
 CONTEUDO = RAIZ / 'conteudo'
 
 # ===========================================================================
@@ -1020,7 +1028,7 @@ def _moldar(cod, arquivo, titulo, descricao, corpo, grupo, jsonld='',
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="{base}assets/estilo.css">
+<link rel="stylesheet" href="{base}assets/estilo.css?v={VERSAO_CSS}">
 {f'<meta name="apple-itunes-app" content="app-id={_id_apple()}">' if _id_apple() else ''}
 {jsonld}
 </head>
