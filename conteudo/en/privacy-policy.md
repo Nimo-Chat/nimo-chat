@@ -1,6 +1,6 @@
 # Privacy Policy — Nimo Chat
 
-**Last updated:** November 26, 2026
+**Last updated:** December 29, 2026
 
 Nimo Chat is operated by **Leonardo Mondaine**, an individual, established at
 R. Presidente João Goulart, 675, Cascavel, Paraná, Brazil ("we").
@@ -146,6 +146,14 @@ the app works normally.
   the app reads the code through Google Play's Install Referrer API (only the
   code; no other data from the link). It is used to give the 3-day bonus to
   the inviter and to the new user.
+- **Nimo Box:** the line and the color you chose and the messages that arrive
+  through your link. Whoever replies uses the browser and does not need an
+  account: the page asks only for the message. From it we keep the text, an
+  irreversible code of the browser and the connection (to limit sending and to
+  allow blocking) and the access record described in section 2.1.2. The owner of
+  the box does not see who sent it, and the page does not show your nickname or
+  your photo. Before delivery, the text goes through an automatic filter, using
+  Google Gemini, against threats, insults and illegal content.
 - **Notification token:** a Firebase Cloud Messaging code so we can notify you
   of new messages. You can turn notifications off at any time in the settings.
 - **Friendships, blocks and reports.**
@@ -241,6 +249,7 @@ Commission. Data always travels encrypted.
 | Wall message | 24 hours |
 | Matching queue | minutes |
 | Likes and invites | while the account exists |
+| Nimo Box messages | 90 days, or earlier if you delete them; those blocked for threats or crimes, 6 months |
 | Technical call data | deleted when the call ends |
 | Translation cache for short phrases (not linked to you or to the conversation) | 30 days |
 | Reports | up to 2 years, for repeat offenses and legal defense |

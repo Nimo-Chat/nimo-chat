@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0E9A72">
+<title>Nimo</title>
+<link rel="icon" type="image/png" href="/assets/icone.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nimo">
+<meta property="og:title" content="Me manda uma mensagem 💌">
+<meta property="og:description" content="Toque para responder. Não precisa instalar nada.">
+<meta property="og:image" content="https://chatnimo.com/assets/caixinha.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  :root{--a:#2EE6A8;--b:#0E9A72;--c:#0A4D3A}
+  [data-cor=roxo]{--a:#8B7BFF;--b:#5B3FD6;--c:#2A1A78}
+  [data-cor=coral]{--a:#FFB078;--b:#E8553F;--c:#7A1E3A}
+  [data-cor=noite]{--a:#33424B;--b:#18222A;--c:#0B0F0E}
+  html{background:var(--c)}
+  body{margin:0;min-height:100vh;min-height:100dvh;background:linear-gradient(165deg,var(--a),var(--b) 45%,var(--c));color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;justify-content:center}
+  main{width:100%;max-width:440px;padding:78px 20px 24px;display:flex;flex-direction:column;gap:14px}
+  .caixa{position:relative;background:#fff;color:#0B0F0E;border-radius:28px;padding:58px 20px 20px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+  .logo{position:absolute;top:-44px;left:50%;margin-left:-44px;width:88px;height:88px;border-radius:24px;border:5px solid #fff;display:block;background:#0B0F0E}
+  h1{margin:0;font-size:24px;line-height:1.2;font-weight:800;text-align:center;overflow-wrap:anywhere;text-wrap:balance}
+  textarea{width:100%;height:128px;margin-top:18px;border:2px solid transparent;border-radius:18px;background:#EEF2F0;color:#0B0F0E;padding:15px;font-family:inherit;font-weight:600;font-size:17px;line-height:1.4;resize:none;display:block}
+  textarea::placeholder{color:#66736E}
+  textarea:focus{outline:none;border-color:var(--b)}
+  .conta{font-size:12px;color:#66736E;text-align:end;margin-top:6px;min-height:15px}
+  .bt{width:100%;min-height:56px;border:0;border-radius:18px;padding:12px 18px;font-family:inherit;font-weight:800;font-size:18px;line-height:1.2;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none}
+  .bt:focus-visible,a:focus-visible,.leve:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .escuro{background:#0B0F0E;color:#fff}
+  .escuro:disabled{opacity:.45;cursor:default}
+  .claro{background:#fff;color:#0B0F0E}
+  .nota{margin:0;text-align:center;font-size:14px;font-weight:600;line-height:1.45}
+  .aviso{margin:0;background:#0B0F0E;border-radius:14px;padding:13px 16px;font-size:15px;font-weight:600;text-align:center}
+  small{display:block;text-align:center;font-size:12.5px;line-height:1.6;color:#fff}
+  small a{color:#fff}
+  .fim{background:rgba(0,0,0,.32);border-radius:24px;padding:24px 20px;text-align:center}
+  .fim h2{margin:0 0 6px;font-size:21px;line-height:1.25}
+  .fim p{margin:0 0 18px;font-size:15.5px;line-height:1.45}
+  .ok{font-size:30px;font-weight:800;text-align:center}
+  .leve{background:none;border:0;color:#fff;font-family:inherit;font-weight:700;font-size:16px;line-height:1.3;padding:14px;text-decoration:underline;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+  <form class="caixa" id="form">
+    <img class="logo" src="/assets/icone.png" alt="Nimo" width="88" height="88">
+    <h1 id="frase" dir="auto">&nbsp;</h1>
+    <textarea id="texto" maxlength="400" dir="auto" aria-labelledby="frase"></textarea>
+    <div class="conta" id="conta" aria-hidden="true"></div>
+  </form>
+  <p class="aviso" id="aviso" role="alert" hidden></p>
+  <button class="bt escuro" id="enviar" type="submit" form="form" disabled></button>
+  <p class="nota" id="nota"></p>
+
+  <div class="ok" id="ok" role="status" hidden></div>
+  <div class="fim" id="fim" hidden>
+    <h2 id="fimT"></h2>
+    <p id="fimP"></p>
+    <a class="bt claro" id="baixar" href="https://play.google.com/store/apps/details?id=com.leonardomondaine.nimo"></a>
+  </div>
+  <button class="leve" id="outra" type="button" hidden></button>
+
+  <small id="legal"></small>
+  <small id="rodape" hidden><a id="denunciar" href="mailto:abuso@chatnimo.com"></a></small>
+</main>
+<script>
+(function () {
+  // Caixinha do Nimo (dez/2026) — ver functions/caixinha.js. Gerado por
+  // caixinha.py: mude lá ou no modelo, não aqui. Tudo entra como texto
+  // (textContent), nunca como HTML.
+  var URL_API = 'https://southamerica-east1-nimo---chat.cloudfunctions.net/caixinhaPublica';
+  var PLAY = 'https://play.google.com/store/apps/details?id=com.leonardomondaine.nimo';
+  var APPLE = 'https://apps.apple.com/app/id6805645891';
+  var MAX = 400;
+  var T = {"pt": {"escreva": "escreva aqui…", "enviar": "Enviar", "enviando": "Enviando…", "nota": "Seu nome não aparece. Só para maiores de 18 anos.", "aceite": "Ao enviar, você aceita os {termos} e a {privacidade}.", "termos": "Termos", "privacidade": "Privacidade", "enviado": "Enviado!", "quer": "Quer a sua caixinha?", "querTxt": "Crie a sua no Nimo, de graça, e veja o que seus amigos te contam.", "querBt": "Criar a minha", "conhecer": "Conheça o Nimo", "conhecerTxt": "Faça amizades e converse com gente do mundo todo.", "conhecerBt": "Baixar o Nimo", "outra": "Mandar outra mensagem", "fora": "Esta caixinha não está mais aberta.", "link": "Links não podem ser enviados aqui.", "recusada": "Essa mensagem não pode ser enviada.", "calma": "Calma! Você já mandou várias. Tente de novo mais tarde.", "erro": "Não deu para enviar. Confira a internet e tente de novo.", "denunciar": "Denunciar esta caixinha"}, "en": {"escreva": "write here…", "enviar": "Send", "enviando": "Sending…", "nota": "Your name is not shown. 18+ only.", "aceite": "By sending, you accept the {termos} and the {privacidade}.", "termos": "Terms", "privacidade": "Privacy Policy", "enviado": "Sent!", "quer": "Want your own box?", "querTxt": "Create yours on Nimo for free and see what your friends tell you.", "querBt": "Create mine", "conhecer": "Meet Nimo", "conhecerTxt": "Make friends and chat with people from all over the world.", "conhecerBt": "Get Nimo", "outra": "Send another message", "fora": "This box is no longer open.", "link": "Links can’t be sent here.", "recusada": "This message can’t be sent.", "calma": "Easy! You already sent a few. Try again later.", "erro": "Couldn’t send it. Check your connection and try again.", "denunciar": "Report this box"}, "es": {"escreva": "escribe aquí…", "enviar": "Enviar", "enviando": "Enviando…", "nota": "Tu nombre no aparece. Solo para mayores de 18 años.", "aceite": "Al enviar, aceptas los {termos} y la {privacidade}.", "termos": "Términos", "privacidade": "Privacidad", "enviado": "¡Enviado!", "quer": "¿Quieres tu propia cajita?", "querTxt": "Crea la tuya gratis en Nimo y mira lo que te cuentan tus amigos.", "querBt": "Crear la mía", "conhecer": "Conoce Nimo", "conhecerTxt": "Haz amigos y habla con gente de todo el mundo.", "conhecerBt": "Descargar Nimo", "outra": "Mandar otro mensaje", "fora": "Esta cajita ya no está abierta.", "link": "Aquí no se pueden enviar enlaces.", "recusada": "Este mensaje no se puede enviar.", "calma": "¡Tranquilo! Ya mandaste varios. Inténtalo más tarde.", "erro": "No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.", "denunciar": "Denunciar esta cajita"}, "de": {"escreva": "hier schreiben…", "enviar": "Senden", "enviando": "Wird gesendet…", "nota": "Dein Name wird nicht angezeigt. Nur ab 18 Jahren.", "aceite": "Mit dem Senden akzeptierst du die {termos} und den {privacidade}.", "termos": "Nutzungsbedingungen", "privacidade": "Datenschutz", "enviado": "Gesendet!", "quer": "Willst du deine eigene Box?", "querTxt": "Erstelle sie kostenlos auf Nimo und sieh, was deine Freunde dir erzählen.", "querBt": "Meine Box erstellen", "conhecer": "Lerne Nimo kennen", "conhecerTxt": "Finde Freunde und chatte mit Menschen aus aller Welt.", "conhecerBt": "Nimo holen", "outra": "Noch eine Nachricht senden", "fora": "Diese Box ist nicht mehr offen.", "link": "Links können hier nicht gesendet werden.", "recusada": "Diese Nachricht kann nicht gesendet werden.", "calma": "Langsam! Du hast schon mehrere geschickt. Versuch es später noch einmal.", "erro": "Senden fehlgeschlagen. Prüfe deine Verbindung und versuche es noch einmal.", "denunciar": "Diese Box melden"}, "it": {"escreva": "scrivi qui…", "enviar": "Invia", "enviando": "Invio…", "nota": "Il tuo nome non appare. Solo per maggiorenni.", "aceite": "Inviando, accetti i {termos} e la {privacidade}.", "termos": "Termini", "privacidade": "Privacy", "enviado": "Inviato!", "quer": "Vuoi la tua scatolina?", "querTxt": "Creala gratis su Nimo e scopri cosa ti raccontano i tuoi amici.", "querBt": "Crea la mia", "conhecer": "Scopri Nimo", "conhecerTxt": "Fai amicizia e chatta con persone di tutto il mondo.", "conhecerBt": "Scarica Nimo", "outra": "Manda un altro messaggio", "fora": "Questa scatolina non è più aperta.", "link": "Qui non si possono inviare link.", "recusada": "Questo messaggio non può essere inviato.", "calma": "Piano! Ne hai già mandati diversi. Riprova più tardi.", "erro": "Invio non riuscito. Controlla la connessione e riprova.", "denunciar": "Segnala questa scatolina"}, "fr": {"escreva": "écris ici…", "enviar": "Envoyer", "enviando": "Envoi…", "nota": "Ton nom n’apparaît pas. Réservé aux plus de 18 ans.", "aceite": "En envoyant, tu acceptes les {termos} et la {privacidade}.", "termos": "Conditions", "privacidade": "Confidentialité", "enviado": "Envoyé !", "quer": "Tu veux ta propre boîte ?", "querTxt": "Crée la tienne gratuitement sur Nimo et découvre ce que tes amis te disent.", "querBt": "Créer la mienne", "conhecer": "Découvre Nimo", "conhecerTxt": "Fais-toi des amis et discute avec des gens du monde entier.", "conhecerBt": "Télécharger Nimo", "outra": "Envoyer un autre message", "fora": "Cette boîte n’est plus ouverte.", "link": "Les liens ne peuvent pas être envoyés ici.", "recusada": "Ce message ne peut pas être envoyé.", "calma": "Doucement ! Tu en as déjà envoyé plusieurs. Réessaie plus tard.", "erro": "Envoi impossible. Vérifie ta connexion et réessaie.", "denunciar": "Signaler cette boîte"}, "id": {"escreva": "tulis di sini…", "enviar": "Kirim", "enviando": "Mengirim…", "nota": "Namamu tidak ditampilkan. Khusus 18 tahun ke atas.", "aceite": "Dengan mengirim, kamu menyetujui {termos} dan {privacidade}.", "termos": "Ketentuan", "privacidade": "Kebijakan Privasi", "enviado": "Terkirim!", "quer": "Mau kotakmu sendiri?", "querTxt": "Buat gratis di Nimo dan lihat apa kata teman-temanmu.", "querBt": "Buat punyaku", "conhecer": "Kenalan dengan Nimo", "conhecerTxt": "Cari teman dan ngobrol dengan orang dari seluruh dunia.", "conhecerBt": "Unduh Nimo", "outra": "Kirim pesan lain", "fora": "Kotak ini sudah tidak dibuka.", "link": "Tautan tidak bisa dikirim di sini.", "recusada": "Pesan ini tidak bisa dikirim.", "calma": "Pelan-pelan! Kamu sudah mengirim beberapa. Coba lagi nanti.", "erro": "Gagal mengirim. Periksa koneksimu lalu coba lagi.", "denunciar": "Laporkan kotak ini"}, "tr": {"escreva": "buraya yaz…", "enviar": "Gönder", "enviando": "Gönderiliyor…", "nota": "Adın görünmez. Sadece 18 yaş ve üzeri.", "aceite": "Göndererek {termos} ve {privacidade} metinlerini kabul edersin.", "termos": "Kullanım Koşulları", "privacidade": "Gizlilik", "enviado": "Gönderildi!", "quer": "Kendi kutunu ister misin?", "querTxt": "Nimo’da ücretsiz oluştur, arkadaşlarının sana ne anlattığını gör.", "querBt": "Benimkini oluştur", "conhecer": "Nimo ile tanış", "conhecerTxt": "Arkadaş edin ve dünyanın her yerinden insanlarla sohbet et.", "conhecerBt": "Nimo’yu indir", "outra": "Bir mesaj daha gönder", "fora": "Bu kutu artık açık değil.", "link": "Buradan bağlantı gönderilemez.", "recusada": "Bu mesaj gönderilemez.", "calma": "Yavaş! Zaten birkaç tane gönderdin. Daha sonra tekrar dene.", "erro": "Gönderilemedi. Bağlantını kontrol edip tekrar dene.", "denunciar": "Bu kutuyu şikâyet et"}, "ru": {"escreva": "пиши здесь…", "enviar": "Отправить", "enviando": "Отправляем…", "nota": "Твоё имя не видно. Только для лиц старше 18 лет.", "aceite": "Отправляя, ты принимаешь {termos} и {privacidade}.", "termos": "Условия", "privacidade": "Политику конфиденциальности", "enviado": "Отправлено!", "quer": "Хочешь свою коробочку?", "querTxt": "Создай её бесплатно в Nimo и узнай, что тебе расскажут друзья.", "querBt": "Создать свою", "conhecer": "Познакомься с Nimo", "conhecerTxt": "Находи друзей и общайся с людьми со всего мира.", "conhecerBt": "Скачать Nimo", "outra": "Отправить ещё сообщение", "fora": "Эта коробочка больше не открыта.", "link": "Ссылки сюда отправлять нельзя.", "recusada": "Это сообщение нельзя отправить.", "calma": "Не спеши! Ты уже отправил несколько. Попробуй позже.", "erro": "Не получилось отправить. Проверь интернет и попробуй снова.", "denunciar": "Пожаловаться на эту коробочку"}, "ar": {"escreva": "اكتب هنا…", "enviar": "إرسال", "enviando": "جارٍ الإرسال…", "nota": "اسمك لا يظهر. لمن هم فوق 18 عامًا فقط.", "aceite": "بالإرسال، أنت توافق على {termos} و{privacidade}.", "termos": "الشروط", "privacidade": "سياسة الخصوصية", "enviado": "تم الإرسال!", "quer": "هل تريد صندوقك الخاص؟", "querTxt": "أنشئه مجانًا على Nimo وشاهد ما يقوله لك أصدقاؤك.", "querBt": "إنشاء صندوقي", "conhecer": "تعرّف على Nimo", "conhecerTxt": "كوّن صداقات وتحدث مع أشخاص من كل أنحاء العالم.", "conhecerBt": "تنزيل Nimo", "outra": "إرسال رسالة أخرى", "fora": "هذا الصندوق لم يعد مفتوحًا.", "link": "لا يمكن إرسال الروابط هنا.", "recusada": "لا يمكن إرسال هذه الرسالة.", "calma": "مهلًا! لقد أرسلت عدة رسائل. حاول لاحقًا.", "erro": "تعذّر الإرسال. تحقق من الاتصال وحاول مرة أخرى.", "denunciar": "الإبلاغ عن هذا الصندوق"}, "he": {"escreva": "כותבים כאן…", "enviar": "שליחה", "enviando": "שולח…", "nota": "השם שלך לא מופיע. מגיל 18 בלבד.", "aceite": "בשליחה, הנך מסכים/ה ל{termos} ול{privacidade}.", "termos": "תנאים", "privacidade": "מדיניות הפרטיות", "enviado": "נשלח!", "quer": "רוצים תיבה משלכם?", "querTxt": "יוצרים אחת בחינם ב-Nimo ורואים מה החברים מספרים.", "querBt": "ליצור תיבה משלי", "conhecer": "להכיר את Nimo", "conhecerTxt": "מכירים חברים ומדברים עם אנשים מכל העולם.", "conhecerBt": "להוריד את Nimo", "outra": "לשלוח עוד הודעה", "fora": "התיבה הזאת כבר לא פתוחה.", "link": "אי אפשר לשלוח כאן קישורים.", "recusada": "אי אפשר לשלוח את ההודעה הזאת.", "calma": "לאט לאט! כבר שלחת כמה הודעות. אפשר לנסות שוב מאוחר יותר.", "erro": "השליחה נכשלה. כדאי לבדוק את החיבור ולנסות שוב.", "denunciar": "דיווח על התיבה הזאת"}, "hi": {"escreva": "यहाँ लिखें…", "enviar": "भेजें", "enviando": "भेजा जा रहा है…", "nota": "आपका नाम नहीं दिखता। केवल 18+ के लिए।", "aceite": "भेजकर आप {termos} और {privacidade} स्वीकार करते हैं।", "termos": "शर्तें", "privacidade": "गोपनीयता नीति", "enviado": "भेज दिया!", "quer": "अपना बॉक्स चाहिए?", "querTxt": "Nimo पर मुफ़्त में बनाएँ और देखें कि दोस्त आपसे क्या कहते हैं।", "querBt": "मेरा बॉक्स बनाएँ", "conhecer": "Nimo से मिलिए", "conhecerTxt": "दोस्त बनाएँ और दुनिया भर के लोगों से बात करें।", "conhecerBt": "Nimo डाउनलोड करें", "outra": "एक और संदेश भेजें", "fora": "यह बॉक्स अब खुला नहीं है।", "link": "यहाँ लिंक नहीं भेजे जा सकते।", "recusada": "यह संदेश नहीं भेजा जा सकता।", "calma": "ज़रा रुकिए! आप कई संदेश भेज चुके हैं। बाद में कोशिश करें।", "erro": "भेजा नहीं जा सका। इंटरनेट जाँचें और फिर कोशिश करें।", "denunciar": "इस बॉक्स की रिपोर्ट करें"}, "ja": {"escreva": "ここに書いてね…", "enviar": "送信", "enviando": "送信中…", "nota": "あなたの名前は表示されません。18歳以上限定。", "aceite": "送信すると、{termos}と{privacidade}に同意したことになります。", "termos": "利用規約", "privacidade": "プライバシーポリシー", "enviado": "送信しました！", "quer": "自分のボックスも作る？", "querTxt": "Nimoで無料で作って、友だちの声を聞いてみよう。", "querBt": "自分のを作る", "conhecer": "Nimoを見てみる", "conhecerTxt": "友だちを作って、世界中の人とおしゃべりしよう。", "conhecerBt": "Nimoを入手", "outra": "もう1通送る", "fora": "このボックスはもう開いていません。", "link": "ここではリンクを送信できません。", "recusada": "このメッセージは送信できません。", "calma": "少し待ってね。もう何通か送っています。あとでもう一度お試しください。", "erro": "送信できませんでした。接続を確認して、もう一度お試しください。", "denunciar": "このボックスを通報"}, "ko": {"escreva": "여기에 쓰세요…", "enviar": "보내기", "enviando": "보내는 중…", "nota": "이름은 표시되지 않아요. 만 18세 이상만 이용할 수 있어요.", "aceite": "보내면 {termos} 및 {privacidade}에 동의하게 됩니다.", "termos": "이용약관", "privacidade": "개인정보 처리방침", "enviado": "보냈어요!", "quer": "내 상자도 만들어 볼까요?", "querTxt": "Nimo에서 무료로 만들고 친구들이 뭐라고 하는지 확인해 보세요.", "querBt": "내 상자 만들기", "conhecer": "Nimo 알아보기", "conhecerTxt": "친구를 사귀고 전 세계 사람들과 대화해 보세요.", "conhecerBt": "Nimo 받기", "outra": "메시지 하나 더 보내기", "fora": "이 상자는 더 이상 열려 있지 않아요.", "link": "여기서는 링크를 보낼 수 없어요.", "recusada": "이 메시지는 보낼 수 없어요.", "calma": "잠깐만요! 이미 여러 개를 보냈어요. 나중에 다시 시도해 주세요.", "erro": "보내지 못했어요. 인터넷을 확인하고 다시 시도해 주세요.", "denunciar": "이 상자 신고하기"}};
+
+  var idioma = String((navigator.languages && navigator.languages[0]) || navigator.language || 'en').toLowerCase().split('-')[0];
+  if (idioma === 'iw') idioma = 'he';
+  if (idioma === 'in') idioma = 'id';
+  if (!T[idioma]) idioma = 'en';
+  var t = T[idioma];
+  document.documentElement.lang = idioma;
+  if (idioma === 'ar' || idioma === 'he') document.documentElement.dir = 'rtl';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var codigo = String(new URLSearchParams(location.search).get('c') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (codigo.length !== 8) codigo = '';
+  var ios = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+  // Um número qualquer deste navegador, só para o limite de envios e o
+  // bloqueio funcionarem. Não diz quem a pessoa é.
+  var aparelho = '';
+  try { aparelho = localStorage.getItem('nimo_cx') || ''; } catch (e) {}
+  if (!/^[a-z0-9]{32}$/.test(aparelho)) {
+    aparelho = '';
+    var bytes = new Uint8Array(16);
+    (window.crypto || window.msCrypto).getRandomValues(bytes);
+    for (var i = 0; i < 16; i++) aparelho += ('0' + bytes[i].toString(16)).slice(-2);
+    try { localStorage.setItem('nimo_cx', aparelho); } catch (e) {}
+  }
+
+  $('texto').placeholder = t.escreva;
+  $('enviar').textContent = t.enviar;
+  $('nota').textContent = t.nota;
+  $('ok').textContent = t.enviado;
+  $('outra').textContent = t.outra;
+  // No iPhone a caixinha ainda não existe no app: não prometer o que não tem.
+  $('fimT').textContent = ios ? t.conhecer : t.quer;
+  $('fimP').textContent = ios ? t.conhecerTxt : t.querTxt;
+  $('baixar').textContent = ios ? t.conhecerBt : t.querBt;
+  $('baixar').href = ios ? APPLE : PLAY + (codigo ? '&referrer=' + encodeURIComponent('caixinha=' + codigo) : '');
+  $('denunciar').textContent = t.denunciar;
+  $('denunciar').href = 'mailto:abuso@chatnimo.com?subject=' + encodeURIComponent('Caixinha ' + codigo);
+
+  // "Ao enviar, você aceita os Termos e a Privacidade", com os dois links.
+  t.aceite.split(/(\{termos\}|\{privacidade\})/).forEach(function (p) {
+    var termos = p === '{termos}';
+    if (!termos && p !== '{privacidade}') { $('legal').appendChild(document.createTextNode(p)); return; }
+    var a = document.createElement('a');
+    a.href = idioma === 'pt' ? (termos ? '/pt/termos.html' : '/pt/privacidade.html') : (termos ? '/terms.html' : '/privacy.html');
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.textContent = termos ? t.termos : t.privacidade;
+    $('legal').appendChild(a);
+  });
+
+  function contar(etapa) {
+    try {
+      fetch(URL_API, { method: 'POST', body: JSON.stringify({ codigo: codigo, etapa: etapa }), mode: 'no-cors', keepalive: true }).catch(function () {});
+    } catch (e) {}
+  }
+  function avisar(s) { $('aviso').textContent = s || ''; $('aviso').hidden = !s; }
+
+  function fora() {
+    $('frase').textContent = t.fora;
+    ['texto', 'conta', 'enviar', 'nota', 'legal', 'ok', 'outra', 'rodape'].forEach(function (x) { $(x).hidden = true; });
+    avisar('');
+    $('fim').hidden = false;
+  }
+
+  function mostrarEnviado(sim) {
+    ['form', 'enviar', 'nota', 'legal'].forEach(function (x) { $(x).hidden = sim; });
+    ['ok', 'fim', 'outra'].forEach(function (x) { $(x).hidden = !sim; });
+    avisar('');
+    window.scrollTo(0, 0);
+  }
+
+  var aberta = false;
+  var enviando = false;
+  function botao() { $('enviar').disabled = !aberta || enviando || !$('texto').value.trim(); }
+
+  $('texto').addEventListener('input', function () {
+    var n = $('texto').value.length;
+    $('conta').textContent = n > MAX - 100 ? n + '/' + MAX : '';
+    avisar('');
+    botao();
+  });
+  $('outra').addEventListener('click', function () {
+    $('texto').value = '';
+    $('conta').textContent = '';
+    mostrarEnviado(false);
+    botao();
+    $('texto').focus();
+  });
+  $('baixar').addEventListener('click', function () { contar('baixar'); });
+
+  $('form').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var texto = $('texto').value.trim();
+    if (!texto || enviando || !aberta) return;
+    enviando = true;
+    avisar('');
+    $('enviar').textContent = t.enviando;
+    botao();
+    // Sem content-type JSON: texto puro não exige a checagem prévia de CORS.
+    fetch(URL_API, { method: 'POST', body: JSON.stringify({ codigo: codigo, texto: texto, aparelho: aparelho }) })
+      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        if (r && r.ok) { mostrarEnviado(true); return; }
+        if (r && r.motivo === 'fora') { fora(); return; }
+        avisar((r && { link: t.link, recusada: t.recusada, calma: t.calma }[r.motivo]) || t.erro);
+      })
+      .catch(function () { avisar(t.erro); })
+      .then(function () {
+        enviando = false;
+        $('enviar').textContent = t.enviar;
+        botao();
+      });
+  });
+
+  if (!codigo) { fora(); return; }
+  function carregar(vez) {
+    fetch(URL_API + '?c=' + codigo)
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) {
+        if (!d || !d.ativa || !d.frase) { fora(); return; }
+        aberta = true;
+        if (d.cor !== 'menta') document.documentElement.setAttribute('data-cor', String(d.cor));
+        $('frase').textContent = d.frase;
+        $('rodape').hidden = false;
+        botao();
+        contar('abriu');
+      })
+      .catch(function () {
+        if (vez < 2) { setTimeout(function () { carregar(vez + 1); }, 1500); return; }
+        avisar(t.erro);
+      });
+  }
+  carregar(0);
+})();
+</script>
+</body>
+</html>

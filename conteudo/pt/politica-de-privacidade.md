@@ -1,6 +1,6 @@
 # Política de Privacidade — Nimo Chat
 
-**Última atualização:** 26 de novembro de 2026
+**Última atualização:** 29 de dezembro de 2026
 
 O Nimo Chat é operado por **Leonardo Mondaine**, pessoa física, estabelecido
 na R. Presidente João Goulart, 675, Cascavel, Paraná, Brasil ("nós").
@@ -148,6 +148,14 @@ funciona normalmente.
   link de convite, o app lê o código pela API Install Referrer do Google Play
   (só o código; nenhum outro dado do link). Serve para dar o bônus de 3 dias
   a quem convidou e a quem chegou.
+- **Caixinha do Nimo:** a frase e a cor que você escolheu e as mensagens que
+  chegam pelo seu link. Quem responde usa o navegador e não precisa de conta: a
+  página pede só a mensagem. Dela guardamos o texto, um código irreversível do
+  navegador e da conexão (para limitar envios e permitir o bloqueio) e o registro
+  de acesso da seção 2.1.2. O dono da caixinha não vê quem mandou, e a página não
+  mostra o seu apelido nem a sua foto. Antes da entrega, o texto passa por um
+  filtro automático, com o Google Gemini, contra ameaças, ofensas e conteúdo
+  ilegal.
 - **Token de notificação:** um código do Firebase Cloud Messaging para
   conseguirmos avisar você de mensagens novas. Você pode desligar as
   notificações a qualquer momento nas configurações.
@@ -245,6 +253,7 @@ Comissão Europeia. Os dados trafegam sempre criptografados.
 | Recado no mural | 24 horas |
 | Fila de pareamento | minutos |
 | Curtidas e convites | enquanto a conta existir |
+| Mensagens da Caixinha do Nimo | 90 dias, ou antes, se você apagar; as barradas por ameaça ou crime, 6 meses |
 | Dados técnicos da chamada | apagados ao fim da chamada |
 | Cache de traduções de frases curtas (sem ligação com você ou com a conversa) | 30 dias |
 | Denúncias | até 2 anos, para reincidência e defesa |
