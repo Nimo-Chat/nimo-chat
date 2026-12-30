@@ -1,0 +1,45 @@
+# Nimo Chat
+
+> Nimo Chat is a free chat app for adults (18+) to meet new people without giving an email, phone number or password. Available on Android and iPhone, in 14 languages. Made in Brazil.
+
+Not to be confused with Nimo TV (game live streaming) or other products named Nimo.
+
+## Key facts
+
+- Name: Nimo Chat. On the App Store it is listed as "Nimo Chat: Make Friends" (the second half is translated in each country).
+- Platforms: Android and iPhone. There is no web version.
+- Sign-up: none. You pick a nickname and get a recovery code, which is the only way back into the account.
+- Format: text, photos, view-once photos and voice messages. Voice calls between friends. No live video.
+- On Android: one-on-one random matching, plus everything below.
+- On iPhone: no random matching. Chats start from mutual likes, the Wall or friendships.
+- The Wall: leave a note for 24 hours and anyone can reply, even if you are not online at the same time.
+- Group discussions: up to 15 people, ending after 24 hours.
+- Message translation and voice message transcription.
+- Safety: automatic filters, report and block across the app, location data removed from photos.
+- Price: free with ads. Optional Premium subscription.
+- Known limits: the community is still small, so matching can take a while at some hours.
+
+## Get the app
+
+- [Google Play](https://play.google.com/store/apps/details?id=com.leonardomondaine.nimo)
+- [App Store](https://apps.apple.com/app/id6805645891)
+
+## Guides
+
+- [Omegle alternatives compared (11 apps)](https://chatnimo.com/blog-omegle-alternatives.html): formats, sign-up, price and downsides, checked on December 30, 2026
+- [Anonymous chat with no sign-up: how it works](https://chatnimo.com/blog-anonymous-chat-no-signup.html)
+- [Safety tips for anonymous chat](https://chatnimo.com/blog-safety-tips-anonymous-chat.html)
+- [Why choose Nimo](https://chatnimo.com/blog-why-choose-nimo.html)
+- [All articles](https://chatnimo.com/blog.html)
+
+## Other languages
+
+- [Português](https://chatnimo.com/pt/) and [comparação de alternativas ao Omegle](https://chatnimo.com/pt/blog-alternativas-omegle.html)
+- [Español](https://chatnimo.com/es/) and [comparación de alternativas a Omegle](https://chatnimo.com/es/blog-alternativas-omegle.html)
+
+## Policies and contact
+
+- [Terms of use](https://chatnimo.com/terms.html)
+- [Privacy policy](https://chatnimo.com/privacy.html)
+- [Child safety standards](https://chatnimo.com/child-safety.html)
+- Support: suporte@chatnimo.com

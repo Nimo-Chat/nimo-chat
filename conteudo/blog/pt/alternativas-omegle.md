@@ -1,39 +1,115 @@
-# Melhores alternativas ao Omegle em 2026: o que realmente torna uma delas segura
+# Melhores alternativas ao Omegle em 2026: 11 apps comparados, com os defeitos
 
-Se você chegou até aqui, provavelmente já tentou entrar no Omegle e caiu naquele aviso de "This service is no longer available" que está lá desde 2023. Não é erro seu — o Omegle saiu do ar mesmo, e não vai voltar.
+**Resposta curta:** para conversar só por texto e sem cadastro, veja Joingy, Chitchat.gg, TalkWithStranger ou o Nimo Chat. Para vídeo aleatório, veja OmeTV, Chatroulette, Monkey ou Azar. Para voz, o Wakie. Nenhum deles é livre de risco: em todos você fala com gente que não conhece.
 
-## Por que o Omegle saiu do ar, resumindo
+**Antes de ler:** este texto é da equipe do Nimo Chat, que é um dos 11 apps da lista. Por isso a ordem é alfabética, ninguém está em primeiro lugar, e o nosso também tem os defeitos listados. Conferimos as informações em 30 de dezembro de 2026.
 
-O Omegle rodou por quase 14 anos, conectando desconhecidos por texto e vídeo sem praticamente nenhuma barreira no meio. O fundador, Leif K-Brooks, encerrou o serviço em 9 de novembro de 2023, depois de anos de processos sobre o uso indevido da plataforma — incluindo um caso envolvendo uma criança pareada com um predador, que terminou num acordo de US$ 22 milhões. No comunicado de encerramento, K-Brooks disse que manter a luta contra o abuso "não era mais sustentável, nem financeira nem psicologicamente".
+## A comparação, lado a lado
 
-Essa história importa aqui porque é exatamente a lacuna que qualquer alternativa precisa preencher. Um site que deixa você falar com um estranho sem nenhum atrito é divertido — no momento em que também não tem nenhuma moderação, deixa de ser divertido pra alguém.
+| App | Formato | Precisa de cadastro? | Onde funciona | Preço |
+|---|---|---|---|---|
+| Azar | Vídeo | Não informado na ficha | Android, iPhone | Grátis, com compras |
+| Chatroulette | Vídeo | A loja diz que não | Site, Android, iPhone | Grátis, com compras |
+| Chitchat.gg | Texto e vídeo | Texto não, vídeo sim | Site | Grátis, com assinatura opcional |
+| CooMeet | Vídeo | Para usar tudo, sim | Site, Android, iPhone | Minutos pagos |
+| Emerald Chat | Texto, vídeo e grupos | Sim | Site, app para iOS | Grátis no site, com planos pagos |
+| Joingy | Texto e vídeo | Não | Site | Grátis |
+| Monkey | Vídeo, com texto | Sim | Site, Android | Grátis, com assinatura |
+| **Nimo Chat** (nosso) | Texto, fotos e áudio | Não | Android, iPhone | Grátis com anúncios, Premium opcional |
+| OmeTV | Vídeo e texto | Sim, por conta de rede social | Site, Android, iPhone | Grátis, com assinatura |
+| TalkWithStranger | Texto, voz e vídeo | Não | Site | Grátis |
+| Wakie | Principalmente voz | Não informado na ficha | Android, iPhone | Grátis, com assinatura |
 
-## O que realmente vale a pena procurar num substituto
+## Cada app: para quem é e para quem não é
 
-Antes de escolher o primeiro app que aparecer na busca, vale conferir algumas coisas que separam "refizeram o Omegle" de "aprenderam com o Omegle":
+### Azar
 
-- **Um botão de denúncia que funciona de verdade.** Não só um formulário que some numa fila — o ideal é que o conteúdo seja removido automaticamente, não "algum dia".
-- **Um bloqueio de verdade, não pela metade.** Depois de bloquear alguém, você nunca mais deveria ser pareado com essa pessoa.
-- **Nenhum e-mail, telefone ou senha exigido.** Se não tem com o que se cadastrar, não tem o que vazar.
-- **Regras claras contra menores de idade e conteúdo explícito**, ditas logo de cara — não escondidas numa página de termos que ninguém lê.
-- **Um jeito de sumir sem deixar rastro.** Exclusão de conta em um toque, fotos que não ficam guardadas no servidor depois de vistas.
+- **Bom para:** vídeo com gente de outros países, com interesses em comum. A conexão só acontece quando os dois aceitam.
+- **Não é para você se:** não quer mostrar o rosto. A ficha fala em foto de perfil obrigatória e, dependendo do país, em verificação por selfie em vídeo. Recursos extras custam gemas.
 
-## As principais alternativas ao Omegle, comparadas
+### Chatroulette
 
-Esse mercado muda rápido e preços e recursos são atualizados o tempo todo, então trate isto como ponto de partida, não a palavra final.
+- **Bom para:** a experiência clássica de vídeo aleatório, com filtro por país.
+- **Não é para você se:** nudez inesperada incomoda. O guia da Common Sense Media alerta que ela é comum por lá.
 
-| App | Formato | Do que se trata |
-|---|---|---|
-| Chatroulette | Vídeo | Um dos primeiros sites de chat aleatório em vídeo (mais antigo que o Omegle). Grátis pra navegar; conta desbloqueia filtros extras. |
-| OmeTV | Vídeo | Focado em celular, com filtros de gênero e país. Grátis, com plano pago opcional. |
-| Emerald Chat | Texto + vídeo | Pareia por interesses em comum, com um sistema de reputação ("karma") pra comportamento repetido. |
-| CooMeet | Vídeo | Pago, posicionado em torno de conectar com usuárias verificadas. |
-| **Nimo Chat** | Texto, com fotos e áudio | Sem cadastro nenhum — sem e-mail, telefone ou senha. Grátis. |
+### Chitchat.gg
 
-## Por que construímos o Nimo Chat desse jeito
+- **Bom para:** conversar por texto no navegador, sem instalar nada nem criar conta.
+- **Não é para você se:** quer vídeo sem se cadastrar. O próprio site também avisa que o gênero é declarado pela pessoa, então o filtro não é garantia.
 
-A ideia nunca foi refazer o Omegle com outra logo. Cada escolha do Nimo remonta a um dos problemas acima.
+### CooMeet
 
-Sem cadastro significa que não existe conta pra vazar — você escolhe um apelido e já está conversando com alguém em segundos. Toda mensagem, foto e publicação passa por um filtro automático antes de chegar a alguém, e uma denúncia apaga o conteúdo na hora, não depois de entrar numa fila de revisão. Bloquear alguém é permanente e imediato. As contas são 18+, com aceite explícito dos termos de uso já na primeira tela, deixando claro que há tolerância zero com qualquer coisa envolvendo menores ou conteúdo não consentido. E quando o pareamento ao vivo não encontra ninguém na hora, existe o Mural em vez de uma tela girando pra sempre — um lugar pra postar enquanto espera, algo que o Omegle nunca teve.
+- **Bom para:** quem aceita pagar por conversa em vídeo. O serviço é voltado a homens que querem falar com mulheres.
+- **Não é para você se:** procura algo grátis. Dez minutos custam 5 dólares.
 
-Nada disso torna conversar com um estranho livre de risco — nada torna. Mas dá pra fazer isso de um jeito que não deixa rastro seu para trás, com mecanismos de verdade por trás da promessa de segurança, não só a promessa. É em torno disso que o Nimo Chat foi construído.
+### Emerald Chat
+
+- **Bom para:** parear por interesses, com texto, vídeo ou salas em grupo. Tem um sistema de reputação, o karma.
+- **Não é para você se:** não quer criar conta. O app para iOS tem nota baixa, com reclamações de recursos pagos.
+
+### Joingy
+
+- **Bom para:** a opção mais direta: abriu o site, começou a conversar por texto ou vídeo.
+- **Não é para você se:** quer aplicativo, amigos salvos ou perfil. É só site, e a conversa termina ali.
+
+### Monkey
+
+- **Bom para:** vídeo rápido, sozinho ou junto com um amigo.
+- **Não é para você se:** prefere não aparecer na câmera. Precisa entrar com uma conta antes de começar.
+
+### Nimo Chat (o nosso)
+
+- **Bom para:** conversar por texto sem dar e-mail, telefone ou senha. Se não houver ninguém na hora, dá para deixar um recado no Mural, que fica 24 horas esperando resposta, ou entrar numa discussão em grupo. Traduz mensagens e está em 14 idiomas.
+- **Não é para você se:** quer vídeo ao vivo ou usar pelo computador. Não temos nenhum dos dois.
+- **Defeitos que a gente conhece:** a comunidade ainda é pequena, então em alguns horários a busca demora ou não acha ninguém. No iPhone não existe busca aleatória: a conversa começa por curtida, pelo Mural ou entre amigos. E, como não há e-mail, quem perde o código de recuperação perde a conta.
+
+### OmeTV
+
+- **Bom para:** vídeo aleatório com muita opção de país e tradução embutida.
+- **Não é para você se:** quer anonimato. A entrada é por conta de rede social. Na Austrália, o app foi retirado das lojas em outubro de 2025, depois de um alerta do órgão de segurança online do país.
+
+### TalkWithStranger
+
+- **Bom para:** texto e salas por tema, direto no navegador e sem conta.
+- **Não é para você se:** quer um aplicativo de verdade. É um site, que você pode fixar na tela inicial.
+
+### Wakie
+
+- **Bom para:** quem prefere falar em vez de digitar. A conversa a dois só começa depois que a pessoa aceita o convite.
+- **Não é para você se:** só quer escrever.
+
+## Como escolher
+
+1. **Decida o formato primeiro.** Texto expõe menos que voz, e voz expõe menos que vídeo.
+2. **Veja o que pedem na entrada.** O que você não entrega não tem como vazar.
+3. **Procure os botões de bloquear e denunciar** antes de precisar deles.
+4. **Leia a regra de idade.** A maioria destes apps, inclusive o Nimo, é só para maiores de 18. Se um app aceita menores junto com adultos, saia.
+5. **Não passe dados pessoais, dinheiro ou fotos íntimas**, por melhor que seja a conversa. Temos um guia com [dicas de segurança](blog-dicas-seguranca-chat-anonimo.html).
+
+## Por que o Omegle acabou
+
+O Omegle funcionou por quase 14 anos, ligando desconhecidos por texto e vídeo. O fundador, Leif K-Brooks, encerrou o site em novembro de 2023. Na época, a empresa enfrentava um processo de 22 milhões de dólares, movido por uma mulher que, ainda criança, foi pareada com um abusador. O caso terminou em acordo fora do tribunal. Contamos a história em [O Omegle fechou](blog-omegle-fechou.html).
+
+## Perguntas frequentes
+
+### O Omegle vai voltar?
+
+Não há sinal disso. O fundador encerrou o serviço em novembro de 2023. Sites com nome parecido não são o Omegle original.
+
+### Qual alternativa ao Omegle não precisa de cadastro?
+
+Para texto: Joingy, Chitchat.gg, TalkWithStranger e Nimo Chat. Nos três primeiros você usa o navegador. O Nimo é um aplicativo e pede só um apelido.
+
+### Qual é a melhor para quem não quer aparecer na câmera?
+
+As que têm conversa só por texto: Joingy, Chitchat.gg, TalkWithStranger, Emerald Chat e Nimo Chat. No Nimo não existe vídeo ao vivo.
+
+### Conversar com desconhecidos é seguro?
+
+Nunca é livre de risco. Dá para diminuir muito usando texto, sem contar quem você é, e bloqueando ao primeiro sinal estranho.
+
+## Como fizemos esta lista
+
+Lemos o site oficial ou a ficha na loja de cada app em 30 de dezembro de 2026. No caso do Chatroulette, usamos a ficha da loja e o [guia da Common Sense Media](https://www.commonsensemedia.org/website-reviews/chatroulette). Para o OmeTV, usamos também o [guia da Internet Matters](https://www.internetmatters.org/advice/apps-and-platforms/social-media/ometv/) e a [Wikipedia](https://en.wikipedia.org/wiki/OmeTV). Onde a informação não aparece, escrevemos "não informado" em vez de adivinhar. Não testamos a moderação de ninguém, e nenhum app pagou para estar aqui.
+
+Preço e regras mudam. Achou algo errado, inclusive sobre um concorrente? Escreva para suporte@chatnimo.com e a gente corrige.

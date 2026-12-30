@@ -28,7 +28,7 @@ DADOS = {
     'btn_como': 'Ver cómo funciona',
     'notas': ['Gratis', 'Premium sin anuncios', '14 idiomas'],
     'em_breve': 'Muy pronto',
-    'nota_iphone': 'En iPhone, busca <b>Nimo Chat: Fazer Amigos</b>.',
+    'nota_iphone': 'En iPhone, busca <b>Nimo Chat: Hacer Amigos</b>.',
 
     'chat': {
         'nome': 'Lira',
@@ -165,7 +165,7 @@ DADOS = {
           'de inmediato al ser denunciada, antes incluso de la revisión '
           'humana.']),
         ('¿Por qué en iPhone tiene otro nombre?',
-         ['En la App Store, Nimo se llama <b>Nimo Chat: Fazer Amigos</b> y funciona un poco distinto: no hay búsqueda aleatoria. La conversación empieza cuando dos personas se dan me gusta en la sección Personas, cuando alguien responde una nota en el Muro o entre amigos.',
+         ['En la App Store, Nimo se llama <b>Nimo Chat: Hacer Amigos</b> y funciona un poco distinto: no hay búsqueda aleatoria. La conversación empieza cuando dos personas se dan me gusta en la sección Personas, cuando alguien responde una nota en el Muro o entre amigos.',
           'La cuenta es la misma en los dos: con el código de recuperación entras en iPhone con la cuenta que ya usas en Android.']),
     ],
 

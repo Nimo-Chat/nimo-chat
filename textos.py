@@ -261,7 +261,7 @@ IDIOMAS['en'] = {
     'btn_como': 'See how it works',
     'notas': ['Free to use', 'Ad-free with Premium', '14 languages'],
     'em_breve': 'Coming soon',
-    'nota_iphone': 'On iPhone, look for <b>Nimo Chat: Fazer Amigos</b>.',
+    'nota_iphone': 'On iPhone, look for <b>Nimo Chat: Make Friends</b>.',
 
     'chat': {
         'nome': 'Lira',
@@ -396,7 +396,7 @@ IDIOMAS['en'] = {
          ['18. An account that appears to belong to a minor is suspended '
           'immediately when reported, before human review even starts.']),
         ('Why does the app have a different name on iPhone?',
-         ['On the App Store, Nimo is called <b>Nimo Chat: Fazer Amigos</b> and works a little differently: there is no random matching. A conversation starts when two people like each other in the People section, when someone replies to a note on the Wall, or between friends.',
+         ['On the App Store, Nimo is called <b>Nimo Chat: Make Friends</b> and works a little differently: there is no random matching. A conversation starts when two people like each other in the People section, when someone replies to a note on the Wall, or between friends.',
           'Your account works on both: with your recovery code, you can sign in on iPhone with the account you already use on Android.']),
     ],
 

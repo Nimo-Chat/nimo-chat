@@ -198,6 +198,7 @@ BLOG_TEXTOS = {
         'ler_mais': 'Read more',
         'voltar': 'Back to blog',
         'publicado': 'Published on',
+        'atualizado': 'Updated on',
         'cta_titulo': 'Curious to try it?',
         'cta_sub': 'Nimo Chat is free, with no sign-up required.',
         'leia_tambem': 'Keep reading',
@@ -213,6 +214,7 @@ BLOG_TEXTOS = {
         'ler_mais': 'Leia mais',
         'voltar': 'Voltar para o blog',
         'publicado': 'Publicado em',
+        'atualizado': 'Atualizado em',
         'cta_titulo': 'Curioso para experimentar?',
         'cta_sub': 'O Nimo Chat é grátis, sem precisar de cadastro.',
         'leia_tambem': 'Leia também',
@@ -228,6 +230,7 @@ BLOG_TEXTOS = {
         'ler_mais': 'Leer más',
         'voltar': 'Volver al blog',
         'publicado': 'Publicado el',
+        'atualizado': 'Actualizado el',
         'cta_titulo': '¿Con ganas de probarlo?',
         'cta_sub': 'Nimo Chat es gratis y no necesita registro.',
         'leia_tambem': 'Sigue leyendo',
@@ -523,13 +526,16 @@ BLOG_POSTS = [
     },
     {
         'data': date(2026, 9, 10),
+        # Dez/2026 (GEO): comparação refeita com 11 apps conferidos na fonte,
+        # defeitos (inclusive os nossos) e perguntas. Ao mexer nos fatos,
+        # confira tudo de novo e mude esta data E a que está nos textos.
+        'atualizado': date(2026, 12, 30),
         'en': {
             'arquivo': 'blog-omegle-alternatives.html',
-            'titulo': 'Best Omegle Alternatives in 2026: What Actually Makes One Safe',
-            'descricao': ("Omegle shut down in 2023. Here's why, what to "
-                           'look for in a replacement, how the top '
-                           'alternatives compare, and how Nimo Chat handles '
-                           'the safety part.'),
+            'titulo': 'Best Omegle Alternatives in 2026: 11 Apps Compared, Downsides Included',
+            'descricao': ('11 Omegle alternatives compared: text, voice or '
+                           'video, which need no sign-up, price, and who each '
+                           'one is not for. Checked in December 2026.'),
             'fonte': 'blog/en/omegle-alternatives.md',
             'imagem': 'assets/blog/capa-buscar-en.jpg',
             'alt': ("Nimo Chat's search screen showing live matching in "
@@ -538,11 +544,11 @@ BLOG_POSTS = [
         },
         'pt': {
             'arquivo': 'blog-alternativas-omegle.html',
-            'titulo': ('Melhores alternativas ao Omegle em 2026: o que '
-                        'realmente torna uma delas segura'),
-            'descricao': ('O Omegle saiu do ar em 2023. Veja por que, o que '
-                           'procurar num substituto, como as alternativas '
-                           'se comparam, e como o Nimo cuida da segurança.'),
+            'titulo': ('Melhores alternativas ao Omegle em 2026: 11 apps '
+                        'comparados, com os defeitos'),
+            'descricao': ('11 alternativas ao Omegle comparadas: texto, voz '
+                           'ou vídeo, quais não pedem cadastro, preço e para '
+                           'quem cada uma não serve. Conferido em dez/2026.'),
             'fonte': 'blog/pt/alternativas-omegle.md',
             'imagem': 'assets/blog/capa-buscar-pt.jpg',
             'alt': ('Tela de busca do Nimo Chat mostrando o pareamento em '
@@ -709,8 +715,8 @@ BLOG_POSTS_ES = {
     },
     'blog-omegle-alternatives.html': {
         'arquivo': 'blog-alternativas-omegle.html',
-        'titulo': 'Las mejores alternativas a Omegle en 2026: qué hace realmente segura a una de ellas',
-        'descricao': 'Omegle cerró en 2023. Qué buscar en un reemplazo, una comparación de las principales alternativas y cómo se diseñó Nimo Chat.',
+        'titulo': 'Las mejores alternativas a Omegle en 2026: 11 apps comparadas, con sus defectos',
+        'descricao': '11 alternativas a Omegle comparadas: texto, voz o video, cuáles no piden registro, precio y para quién no es cada una. Revisado en dic. 2026.',
         'fonte': 'blog/es/alternativas-omegle.md',
         'alt': 'Pantalla de búsqueda de Nimo Chat con el emparejamiento en curso y el número de personas en la fila para conversar ahora.',
     },
@@ -1434,6 +1440,24 @@ def documento(cod, qual):
 # ===========================================================================
 # Blog
 # ===========================================================================
+TITULO_FAQ = ('Frequently asked questions', 'Perguntas frequentes',
+              'Preguntas frecuentes')
+
+
+def perguntas_do_post(cod, post):
+    """As perguntas (### ...) sob o título de perguntas frequentes do post."""
+    texto = (CONTEUDO / post[cod]['fonte']).read_text(encoding='utf-8')
+    for parte in re.split(r'^## ', texto, flags=re.M)[1:]:
+        titulo, _, resto = parte.partition('\n')
+        if titulo.strip() not in TITULO_FAQ:
+            continue
+        blocos = re.split(r'^### ', resto, flags=re.M)[1:]
+        return [(b.partition('\n')[0].strip(),
+                 re.sub(r'\s+', ' ', b.partition('\n')[2]).strip())
+                for b in blocos]
+    return []
+
+
 def jsonld_post(cod, post):
     import json
 
@@ -1447,7 +1471,8 @@ def jsonld_post(cod, post):
             'description': p['descricao'],
             'image': f'{SITE}/{p["imagem"]}',
             'datePublished': quando,
-            'dateModified': quando,
+            'dateModified': post.get('atualizado',
+                                     post['data']).isoformat(),
             'inLanguage': IDIOMAS[cod]['html_lang'],
             'mainEntityOfPage': {'@type': 'WebPage',
                                  '@id': url(cod, p['arquivo'])},
@@ -1460,6 +1485,17 @@ def jsonld_post(cod, post):
             },
         },
     ]
+    perguntas = perguntas_do_post(cod, post)
+    if perguntas:
+        grafo.append({
+            '@type': 'FAQPage',
+            '@id': f'{url(cod, p["arquivo"])}#faq',
+            'inLanguage': IDIOMAS[cod]['html_lang'],
+            'mainEntity': [
+                {'@type': 'Question', 'name': q,
+                 'acceptedAnswer': {'@type': 'Answer', 'text': r}}
+                for q, r in perguntas],
+        })
     corpo = json.dumps({'@context': 'https://schema.org', '@graph': grafo},
                        ensure_ascii=False, indent=1)
     return f'<script type="application/ld+json">\n{corpo}\n</script>'
@@ -1540,6 +1576,13 @@ def pagina_blog_post(cod, post):
     corpo_md = re.sub(r'^# .*\n', '', texto, count=1)
     html = markdown.markdown(corpo_md,
                              extensions=['tables', 'sane_lists', 'attr_list'])
+    # Tabela larga rola dentro da própria caixa no celular.
+    html = (html.replace('<table>', '<div class="rolavel"><table>')
+                .replace('</table>', '</table></div>'))
+    quando = f"{bt['publicado']}: {data_extenso(cod, post['data'])}"
+    if 'atualizado' in post:
+        quando += (f" · {bt['atualizado']}: "
+                   f"{data_extenso(cod, post['atualizado'])}")
 
     corpo = f"""
 <main id="conteudo" class="doc">
@@ -1547,7 +1590,7 @@ def pagina_blog_post(cod, post):
     {bt['voltar']}</a>
   <div class="doc-cabeca">
     <h1>{p['titulo']}</h1>
-    <p class="quando">{bt['publicado']}: {data_extenso(cod, post['data'])}</p>
+    <p class="quando">{quando}</p>
   </div>
   <img class="post-capa" src="{subir(cod)}{p['imagem']}" alt="{p['alt']}"
     width="1200" height="630">
@@ -1651,6 +1694,55 @@ Allow: /
 Sitemap: {SITE}/sitemap.xml
 """
 
+# Resumo do site para assistentes de IA (llmstxt.org, dez/2026). Só fatos que
+# estão no app; as limitações também, de propósito. Mudou o app, mude aqui.
+LLMS = f"""# Nimo Chat
+
+> Nimo Chat is a free chat app for adults (18+) to meet new people without giving an email, phone number or password. Available on Android and iPhone, in 14 languages. Made in Brazil.
+
+Not to be confused with Nimo TV (game live streaming) or other products named Nimo.
+
+## Key facts
+
+- Name: Nimo Chat. On the App Store it is listed as "Nimo Chat: Make Friends" (the second half is translated in each country).
+- Platforms: Android and iPhone. There is no web version.
+- Sign-up: none. You pick a nickname and get a recovery code, which is the only way back into the account.
+- Format: text, photos, view-once photos and voice messages. Voice calls between friends. No live video.
+- On Android: one-on-one random matching, plus everything below.
+- On iPhone: no random matching. Chats start from mutual likes, the Wall or friendships.
+- The Wall: leave a note for 24 hours and anyone can reply, even if you are not online at the same time.
+- Group discussions: up to 15 people, ending after 24 hours.
+- Message translation and voice message transcription.
+- Safety: automatic filters, report and block across the app, location data removed from photos.
+- Price: free with ads. Optional Premium subscription.
+- Known limits: the community is still small, so matching can take a while at some hours.
+
+## Get the app
+
+- [Google Play]({LINK_PLAY})
+- [App Store]({LINK_APPLE})
+
+## Guides
+
+- [Omegle alternatives compared (11 apps)]({SITE}/blog-omegle-alternatives.html): formats, sign-up, price and downsides, checked on December 30, 2026
+- [Anonymous chat with no sign-up: how it works]({SITE}/blog-anonymous-chat-no-signup.html)
+- [Safety tips for anonymous chat]({SITE}/blog-safety-tips-anonymous-chat.html)
+- [Why choose Nimo]({SITE}/blog-why-choose-nimo.html)
+- [All articles]({SITE}/blog.html)
+
+## Other languages
+
+- [Português]({SITE}/pt/) and [comparação de alternativas ao Omegle]({SITE}/pt/blog-alternativas-omegle.html)
+- [Español]({SITE}/es/) and [comparación de alternativas a Omegle]({SITE}/es/blog-alternativas-omegle.html)
+
+## Policies and contact
+
+- [Terms of use]({SITE}/terms.html)
+- [Privacy policy]({SITE}/privacy.html)
+- [Child safety standards]({SITE}/child-safety.html)
+- Support: {EMAIL_SUPORTE}
+"""
+
 
 # ===========================================================================
 # Execução
@@ -1708,6 +1800,7 @@ def main():
     datas = datas_de_modificacao(grupos, inicial)
     (RAIZ / 'sitemap.xml').write_text(sitemap(grupos, datas), encoding='utf-8')
     (RAIZ / 'robots.txt').write_text(ROBOTS, encoding='utf-8')
+    (RAIZ / 'llms.txt').write_text(LLMS, encoding='utf-8')
     # GitHub Pages ignora a pasta se este arquivo nao existir e o repo tiver
     # nome comecando com underscore em algum lugar. Custa nada e evita dor.
     (RAIZ / '.nojekyll').write_text('', encoding='utf-8')
